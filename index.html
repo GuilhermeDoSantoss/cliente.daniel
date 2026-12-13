@@ -2,686 +2,930 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Daniel Martins | Inside Football — Licensed Sports Agent</title>
   <meta name="description" content="Daniel Martins — Licensed FIFA sports agent specializing in career management, international transfers, and contract negotiation for professional footballers." />
   <meta name="keywords" content="football agent, sports agent, FIFA licensed, career management, international transfers, Brazil, Rio de Janeiro" />
+  <meta name="author" content="Daniel Martins — Inside Football" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://insidefootbal.netlify.app/" />
+  <meta name="theme-color" content="#08090B" />
+  <meta name="color-scheme" content="dark" />
+
+  <!-- Open Graph / Social -->
   <meta property="og:title" content="Daniel Martins | Inside Football" />
   <meta property="og:description" content="Elite career management for professional footballers. Licensed. Trusted. Global." />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://insidefootbal.netlify.app/" />
+  <meta property="og:site_name" content="Inside Football" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:image" content="https://insidefootbal.netlify.app/img/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Daniel Martins · Inside Football — Career Management at the Highest Level of Football" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Daniel Martins | Inside Football" />
+  <meta name="twitter:description" content="Elite career management for professional footballers. Licensed. Trusted. Global." />
+  <meta name="twitter:image" content="https://insidefootbal.netlify.app/img/og-image.jpg" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Bebas+Neue&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <!-- Icons -->
+  <link rel="icon" href="favicon.ico" sizes="48x48" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="favicon-32x32.png" type="image/png" sizes="32x32" />
+  <link rel="icon" href="favicon-16x16.png" type="image/png" sizes="16x16" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180" />
+  <link rel="manifest" href="site.webmanifest" />
+
+  <!-- Self-hosted fonts (no third-party requests) -->
+  <link rel="preload" href="fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="style.css" />
+
+  <script>
+    /* Runs before first paint: enables JS-only styles and the first-visit intro. */
+    (function (d) {
+      var root = d.documentElement;
+      root.classList.add('js');
+      try {
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!reduce && !sessionStorage.getItem('if-intro')) root.classList.add('intro');
+      } catch (e) {}
+    })(document);
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Inside Football",
+    "url": "https://insidefootbal.netlify.app/",
+    "logo": "https://insidefootbal.netlify.app/android-chrome-512x512.png",
+    "description": "Elite career management for professional footballers. Licensed. Trusted. Global.",
+    "telephone": "+5521983969272",
+    "address": { "@type": "PostalAddress", "addressLocality": "Rio de Janeiro", "addressRegion": "RJ", "addressCountry": "BR" },
+    "sameAs": ["https://www.instagram.com/insidefootball.service"],
+    "founder": { "@type": "Person", "name": "Daniel Martins do Carmo", "jobTitle": "Licensed Sports Agent" }
+  }
+  </script>
 </head>
 <body>
 
-  <!-- ══════════════════════════════════════════
-       NAVBAR
-  ══════════════════════════════════════════ -->
-  <nav class="navbar" id="navbar">
-    <div class="nav-inner">
-      <a href="#home" class="nav-logo">
-        <span class="logo-main">DANIEL MARTINS</span>
-        <span class="logo-tag">INSIDE FOOTBALL</span>
+  <!-- SVG icon sprite -->
+  <svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-logo" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="29" stroke-width="3"/><g stroke-width="4"><path d="M32 11v15.5"/><path d="m25.5 20 6.5 6.5 6.5-6.5"/></g><g stroke-width="4" transform="rotate(120 32 32)"><path d="M32 11v15.5"/><path d="m25.5 20 6.5 6.5 6.5-6.5"/></g><g stroke-width="4" transform="rotate(240 32 32)"><path d="M32 11v15.5"/><path d="m25.5 20 6.5 6.5 6.5-6.5"/></g></g></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></g></symbol>
+    <symbol id="i-arrow-ur" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></g></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></g></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></g></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></g></symbol>
+    <symbol id="i-handshake" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></g></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></g></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.810 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></g></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z"/><path d="M14.487 7.858A1 1 0 0 1 14 7V2"/><path d="M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516"/><path d="M8 18h1"/></g></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/></g></symbol>
+    <symbol id="i-plane" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 22h20"/><path d="M6.36 17.4 4 17l-2-4 1.1-.55a2 2 0 0 1 1.8 0l.17.1a2 2 0 0 0 1.8 0L8 12 5 6l.9-.45a2 2 0 0 1 2.09.2l4.02 3a2 2 0 0 0 2.1.2l4.19-2.06a2.4 2.4 0 0 1 1.73-.17L21 7a1.4 1.4 0 0 1 .87 1.99l-.38.76c-.23.46-.6.84-1.07 1.08L7.58 17.2a2 2 0 0 1-1.22.18Z"/></g></symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="m19 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1"/><path d="m5 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M7 21h10"/></g></symbol>
+    <symbol id="i-badge" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76"/><path d="m16 9-5.5 5.5L8 12"/></g></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z"/><path d="M20.7 3.3 9.34 14.66"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></g></symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><path fill="currentColor" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- First-visit intro (decorative, max ~1.2s, skipped on reduced motion and repeat visits) -->
+  <div class="intro-screen" aria-hidden="true">
+    <div class="intro-screen__inner">
+      <svg class="intro-screen__mark" viewBox="0 0 64 64">
+        <circle class="im-ring" cx="32" cy="32" r="29" />
+        <g class="im-arrow im-arrow--1"><path d="M32 11v15.5" /><path d="m25.5 20 6.5 6.5 6.5-6.5" /></g>
+        <g class="im-arrow im-arrow--2"><path d="M32 11v15.5" /><path d="m25.5 20 6.5 6.5 6.5-6.5" /></g>
+        <g class="im-arrow im-arrow--3"><path d="M32 11v15.5" /><path d="m25.5 20 6.5 6.5 6.5-6.5" /></g>
+      </svg>
+      <span class="intro-screen__word">Inside Football</span>
+    </div>
+  </div>
+
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+
+  <!-- ══════════════ NAVBAR ══════════════ -->
+  <header class="navbar" id="navbar">
+    <nav class="nav-inner" aria-label="Main">
+      <a href="#home" class="brand" aria-label="Daniel Martins — Inside Football, back to top">
+        <svg class="brand__mark" aria-hidden="true"><use href="#i-logo" /></svg>
+        <span class="brand__text">
+          <span class="logo-main">DANIEL MARTINS</span>
+          <span class="logo-tag">INSIDE FOOTBALL</span>
+        </span>
       </a>
 
       <ul class="nav-links" id="nav-menu">
-        <li><a href="#home"      class="nav-link">Home</a></li>
-        <li><a href="#about"     class="nav-link">About</a></li>
-        <li><a href="#services"  class="nav-link">Services</a></li>
-        <li><a href="#athletes"  class="nav-link">Athletes</a></li>
-        <li><a href="#partners"  class="nav-link">Partners</a></li>
+        <li><a href="#home"     class="nav-link"><span class="nav-link__n" aria-hidden="true">00</span>Home</a></li>
+        <li><a href="#about"    class="nav-link"><span class="nav-link__n" aria-hidden="true">01</span>About</a></li>
+        <li><a href="#services" class="nav-link"><span class="nav-link__n" aria-hidden="true">02</span>Services</a></li>
+        <li><a href="#athletes" class="nav-link"><span class="nav-link__n" aria-hidden="true">03</span>Athletes</a></li>
+        <li><a href="#partners" class="nav-link"><span class="nav-link__n" aria-hidden="true">04</span>Partners</a></li>
+        <li class="nav-links__extra">
+          <a href="#contact" class="nav-link nav-link--cta"><span class="nav-link__n" aria-hidden="true">05</span>Contact Us</a>
+          <div class="nav-links__social">
+            <a href="https://wa.me/5521983969272?text=Ol%C3%A1%20Daniel%21%20Vi%20seu%20site%20e%20gostaria%20de%20conversar%20sobre%20representa%C3%A7%C3%A3o%20esportiva." target="_blank" rel="noopener noreferrer" class="js-whatsapp"><svg class="i" aria-hidden="true"><use href="#i-whatsapp" /></svg>WhatsApp</a>
+            <a href="https://www.instagram.com/insidefootball.service" target="_blank" rel="noopener noreferrer"><svg class="i" aria-hidden="true"><use href="#i-instagram" /></svg>Instagram</a>
+          </div>
+        </li>
+        <li class="nav-indicator" aria-hidden="true"></li>
       </ul>
 
-      <a href="#contact" class="nav-cta">Contact Us</a>
-
-      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </nav>
-
-  <!-- ══════════════════════════════════════════
-       HERO
-  ══════════════════════════════════════════ -->
-  <section id="home" class="hero">
-    <div class="hero-media">
-      <img src="img/parceria.jpg" alt="Football stadium" class="hero-img" />
-      <div class="hero-gradient"></div>
-    </div>
-
-    <div class="hero-body">
-      <div class="hero-eyebrow">
-        <span class="eyebrow-line"></span>
-        <span class="eyebrow-text">FIFA Licensed Agent · Rio de Janeiro</span>
-        <span class="eyebrow-line"></span>
-      </div>
-
-      <h1 class="hero-title">
-        <span class="ht-top">Career Management</span>
-        <span class="ht-mid">at the Highest</span>
-        <span class="ht-bot">Level of Football</span>
-      </h1>
-
-      <p class="hero-sub">
-        Connecting extraordinary talent to the world's<br />
-        most prestigious clubs — with integrity and precision.
-      </p>
-
-      <div class="hero-actions">
-        <a href="#contact" class="btn-primary">
-          <span>Work With Us</span>
-          <i class="fas fa-arrow-right"></i>
-        </a>
-        <a href="#athletes" class="btn-ghost">
-          <span>Our Athletes</span>
-        </a>
-      </div>
-
-      <div class="hero-stats">
-        <div class="hstat">
-          <strong class="hstat-n" data-target="26">0</strong>
-          <span class="hstat-l">Athletes</span>
-        </div>
-        <div class="hstat-div"></div>
-        <div class="hstat">
-          <strong class="hstat-n" data-target="7">0</strong>
-          <span class="hstat-l">Countries</span>
-        </div>
-        <div class="hstat-div"></div>
-        <div class="hstat">
-          <strong class="hstat-n" data-target="12">0</strong>
-          <span class="hstat-l">Contracts</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="hero-scroll">
-      <span>Scroll</span>
-      <div class="scroll-line"></div>
-    </div>
-  </section>
-
-  <!-- ══════════════════════════════════════════
-       ABOUT
-  ══════════════════════════════════════════ -->
-  <section id="about" class="about">
-    <div class="about-img-col">
-      <div class="about-img-wrap">
-        <img src="img/empresario3.png" alt="Daniel Martins" />
-        <div class="about-badge">
-          <i class="fas fa-certificate"></i>
-          <span>Licensed Agent</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="about-text-col">
-      <p class="section-label">About</p>
-      <h2 class="section-heading">Daniel Martins<br /><em>do Carmo</em></h2>
-
-      <p class="about-lead">
-        Former professional footballer turned licensed sports agent — bringing a player's instinct to every negotiation.
-      </p>
-
-      <p class="about-body">
-        Born in Rio de Janeiro, Daniel played at Fluminense and gained international experience before transitioning to agent work. In January 2022, he orchestrated the transfer of Samir Caetano to Watford FC in England — a landmark deal that cemented his place in the industry.
-      </p>
-      <p class="about-body">
-        Today, Daniel leads Inside Football and co-manages Rivorelli Sports, one of Rio de Janeiro's most respected agencies. His philosophy is simple: a player's growth on the field must be matched by their development as a human being.
-      </p>
-
-      <div class="about-pillars">
-        <div class="pillar">
-          <i class="fas fa-handshake-simple"></i>
-          <span>Trust</span>
-        </div>
-        <div class="pillar">
-          <i class="fas fa-globe"></i>
-          <span>Global Reach</span>
-        </div>
-        <div class="pillar">
-          <i class="fas fa-shield-halved"></i>
-          <span>Integrity</span>
-        </div>
-      </div>
-
-      <a href="#contact" class="btn-primary">
-        <span>Get in Touch</span>
-        <i class="fas fa-arrow-right"></i>
+      <a href="#contact" class="nav-cta">
+        <span>Contact Us</span>
+        <svg class="i" aria-hidden="true"><use href="#i-arrow-ur" /></svg>
       </a>
-    </div>
-  </section>
 
-  <!-- ══════════════════════════════════════════
-       SERVICES
-  ══════════════════════════════════════════ -->
-  <section id="services" class="services">
-    <div class="container">
-      <div class="section-header centered">
-        <p class="section-label">What We Do</p>
-        <h2 class="section-heading">Our Services</h2>
+      <button class="hamburger" id="hamburger" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-menu">
+        <span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- ══════════════ HERO ══════════════ -->
+    <section id="home" class="hero" aria-labelledby="hero-title">
+      <div class="hero__bg" aria-hidden="true">
+        <div class="hero__flood hero__flood--l"></div>
+        <div class="hero__flood hero__flood--r"></div>
+        <div class="hero__spot"></div>
+        <svg class="hero__pitch" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice">
+          <g fill="none" stroke="currentColor" stroke-width="2">
+            <rect class="pl" x="40" y="40" width="1120" height="620" />
+            <path class="pl" d="M600 40v620" />
+            <circle class="pl" cx="600" cy="350" r="110" />
+            <rect class="pl" x="40" y="190" width="170" height="320" />
+            <rect class="pl" x="990" y="190" width="170" height="320" />
+            <rect class="pl" x="40" y="270" width="60" height="160" />
+            <rect class="pl" x="1100" y="270" width="60" height="160" />
+            <path class="pl" d="M210 290a80 80 0 0 1 0 120M990 290a80 80 0 0 0 0 120" />
+          </g>
+          <circle cx="600" cy="350" r="5" fill="currentColor" />
+        </svg>
+        <svg class="hero__watermark"><use href="#i-logo" /></svg>
       </div>
 
-      <div class="services-grid">
-        <div class="svc-card" data-index="01">
-          <div class="svc-icon"><i class="fas fa-file-signature"></i></div>
-          <h3>Contract Negotiation</h3>
-          <p>Full advisory support in contract negotiations with national and international clubs — always prioritising athlete welfare, transparency, and fair outcomes for all parties.</p>
-        </div>
-        <div class="svc-card" data-index="02">
-          <div class="svc-icon"><i class="fas fa-chart-line"></i></div>
-          <h3>Career Management</h3>
-          <p>Strategic long-term career planning with short, medium, and long-term goals — including academic development and language training to unlock global opportunities.</p>
-        </div>
-        <div class="svc-card" data-index="03">
-          <div class="svc-icon"><i class="fas fa-plane-departure"></i></div>
-          <h3>International Transfers</h3>
-          <p>Expertise in cross-border transfers backed by a global network of trusted partners, deep regulatory knowledge, and full focus on the athlete's well-being at destination.</p>
-        </div>
-        <div class="svc-card" data-index="04">
-          <div class="svc-icon"><i class="fas fa-scale-balanced"></i></div>
-          <h3>Legal Advisory</h3>
-          <p>Specialised sports law support with a qualified legal team ensuring every deal is executed in full compliance with FIFA regulations and the athlete's best interests.</p>
+      <div class="hero__wall" aria-hidden="true">
+        <div class="wall">
+          <div class="wall__col wall__col--1">
+            <div class="wall__track">
+              <img src="img/opt/samirnovo-400.webp" width="400" height="500" alt="" decoding="async" />
+              <img src="img/opt/joao-400.webp" width="400" height="500" alt="" decoding="async" />
+              <img src="img/opt/miguelzao2-400.webp" width="400" height="500" alt="" decoding="async" loading="lazy" />
+              <img src="img/opt/davi-sa-400.webp" width="400" height="500" alt="" decoding="async" loading="lazy" />
+              <img src="img/opt/samirnovo-400.webp" width="400" height="500" alt="" decoding="async" loading="lazy" />
+              <img src="img/opt/joao-400.webp" width="400" height="500" alt="" decoding="async" loading="lazy" />
+              <img src="img/opt/miguelzao2-400.webp" width="400" height="500" alt="" decoding="async" loading="lazy" />
+              <img src="img/opt/davi-sa-400.webp" width="400" height="500" alt="" decoding="async" loading="lazy" />
+            </div>
+          </div>
+          <div class="wall__col wall__col--2">
+            <div class="wall__track">
+              <img src="img/opt/lucas-gabriel-400.webp" width="400" height="500" alt="" decoding="async" />
+              <img src="img/opt/mathes-400.webp" width="400" height="500" alt="" decoding="async" />
+              <img src="img/opt/gabriel-olimpio-400.webp" width="400" height="500" alt="" decoding="async" loading="lazy" />
+              <img src="img/opt/matheus-alexandre-400.webp" width="400" height="500" alt="" decoding="async" loading="lazy" />
+              <img src="img/opt/lucas-gabriel-400.webp" width="400" height="500" alt="" decoding="async" loading="lazy" />
+              <img src="img/opt/mathes-400.webp" width="400" height="500" alt="" decoding="async" loading="lazy" />
+              <img src="img/opt/gabriel-olimpio-400.webp" width="400" height="500" alt="" decoding="async" loading="lazy" />
+              <img src="img/opt/matheus-alexandre-400.webp" width="400" height="500" alt="" decoding="async" loading="lazy" />
+            </div>
+          </div>
+          <div class="wall__col wall__col--3">
+            <div class="wall__track">
+              <img src="img/opt/denilsonnovo-400.webp" width="400" height="500" alt="" decoding="async" />
+              <img src="img/opt/miguel-gama2-400.webp" width="400" height="500" alt="" decoding="async" />
+              <img src="img/opt/lucas-gabriel17-400.webp" width="400" height="500" alt="" decoding="async" loading="lazy" />
+              <img src="img/opt/brenozag-400.webp" width="400" height="500" alt="" decoding="async" loading="lazy" />
+              <img src="img/opt/denilsonnovo-400.webp" width="400" height="500" alt="" decoding="async" loading="lazy" />
+              <img src="img/opt/miguel-gama2-400.webp" width="400" height="500" alt="" decoding="async" loading="lazy" />
+              <img src="img/opt/lucas-gabriel17-400.webp" width="400" height="500" alt="" decoding="async" loading="lazy" />
+              <img src="img/opt/brenozag-400.webp" width="400" height="500" alt="" decoding="async" loading="lazy" />
+            </div>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- ══════════════════════════════════════════
-       ATHLETES
-  ══════════════════════════════════════════ -->
-  <section id="athletes" class="athletes">
-    <div class="container">
-      <div class="section-header centered">
-        <p class="section-label">The Roster</p>
-        <h2 class="section-heading">Our Athletes</h2>
+      <div class="hero__body container">
+        <div class="hero__content">
+          <div class="hero-eyebrow">
+            <span class="eyebrow-line"></span>
+            <span class="eyebrow-text">FIFA Licensed Agent · Rio de Janeiro</span>
+          </div>
+
+          <h1 class="hero-title" id="hero-title">
+            <span class="ht-line"><span class="ht-inner">Career Management</span></span>
+            <span class="ht-line ht-line--serif"><span class="ht-inner">at the Highest</span></span>
+            <span class="ht-line"><span class="ht-inner">Level of Football</span></span>
+          </h1>
+
+          <p class="hero-sub">
+            Connecting extraordinary talent to the world's most prestigious clubs — with integrity and precision.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn--gold" data-magnetic>
+              <span class="btn__label">Work With Us</span>
+              <span class="btn__icon" aria-hidden="true">
+                <svg class="i"><use href="#i-arrow" /></svg>
+                <svg class="i"><use href="#i-arrow" /></svg>
+              </span>
+            </a>
+            <a href="#athletes" class="btn btn--ghost">
+              <span class="btn__label">Our Athletes</span>
+            </a>
+          </div>
+
+          <dl class="hero-stats">
+            <div class="hstat">
+              <dt class="hstat-l">Athletes</dt>
+              <dd class="hstat-n" data-target="26">26</dd>
+            </div>
+            <div class="hstat">
+              <dt class="hstat-l">Countries</dt>
+              <dd class="hstat-n" data-target="7">7</dd>
+            </div>
+            <div class="hstat">
+              <dt class="hstat-l">Contracts</dt>
+              <dd class="hstat-n" data-target="12">12</dd>
+            </div>
+          </dl>
+        </div>
       </div>
 
-      <div class="athletes-filter">
-        <button class="filter-btn active" data-filter="all">All</button>
-        <button class="filter-btn" data-filter="senior">Senior</button>
-        <button class="filter-btn" data-filter="youth">Youth</button>
-      </div>
+      <a href="#about" class="hero-scroll" aria-label="Scroll to About">
+        <span>Scroll</span>
+        <span class="scroll-line"><span class="scroll-ball"></span></span>
+      </a>
+    </section>
 
-      <div class="athletes-grid">
-
-        <!-- SENIOR PLAYERS -->
-        <div class="athlete-card featured" data-category="senior">
-          <div class="ac-media">
-            <img src="img/samirnovo.jpg" alt="Samir Caetano" loading="lazy" />
-            <div class="ac-featured-tag">Featured</div>
-          </div>
-          <div class="ac-info">
-            <div class="ac-name">Samir Caetano</div>
-            <div class="ac-meta">
-              <span class="ac-pos">Defender</span>
-              <span class="ac-age">30 yrs</span>
-            </div>
-            <div class="ac-club">
-              <i class="fas fa-location-dot"></i>
-              AL-NAJMAH
-            </div>
-          </div>
-        </div>
-
-        <div class="athlete-card" data-category="senior">
-          <div class="ac-media">
-            <img src="img/wel-silva.jpg" alt="Wellington Silva" loading="lazy" />
-          </div>
-          <div class="ac-info">
-            <div class="ac-name">Wellington Silva</div>
-            <div class="ac-meta">
-              <span class="ac-pos">Attacking Mid</span>
-              <span class="ac-age">32 yrs</span>
-            </div>
-            <div class="ac-club">
-              <i class="fas fa-location-dot"></i>
-              Qingdao Hainiu · China
-            </div>
-          </div>
-        </div>
-
-        <div class="athlete-card" data-category="senior">
-          <div class="ac-media">
-            <img src="img/lucas-gabriel.jpg" alt="Lucas Gabriel" loading="lazy" />
-          </div>
-          <div class="ac-info">
-            <div class="ac-name">Lucas Gabriel</div>
-            <div class="ac-meta">
-              <span class="ac-pos">Def. Midfielder</span>
-              <span class="ac-age">24 yrs</span>
-            </div>
-            <div class="ac-club">
-              <i class="fas fa-location-dot"></i>
-              Al Sharq
-            </div>
-          </div>
-        </div>
-
-        <div class="athlete-card" data-category="senior">
-          <div class="ac-media">
-            <img src="img/kisvarda.jpg" alt="Wellington Nem" loading="lazy" />
-          </div>
-          <div class="ac-info">
-            <div class="ac-name">Wellington Nem</div>
-            <div class="ac-meta">
-              <span class="ac-pos">Attacking Mid</span>
-              <span class="ac-age">33 yrs</span>
-            </div>
-            <div class="ac-club">
-              <i class="fas fa-location-dot"></i>
-              Figueirense · SC
-            </div>
-          </div>
-        </div>
-
-        <div class="athlete-card" data-category="senior">
-          <div class="ac-media">
-            <img src="img/denilsonnovo.jpg" alt="Denilson Rodrigues" loading="lazy" />
-          </div>
-          <div class="ac-info">
-            <div class="ac-name">Denilson Rodrigues</div>
-            <div class="ac-meta">
-              <span class="ac-pos">Midfielder</span>
-              <span class="ac-age">24 yrs</span>
-            </div>
-            <div class="ac-club">
-              <i class="fas fa-location-dot"></i>
-              C.A. Atenas
-            </div>
-          </div>
-        </div>
-
-        <div class="athlete-card" data-category="senior">
-          <div class="ac-media">
-            <img src="img/gabriel-olimpio.jpeg" alt="Gabriel Olímpio" loading="lazy" />
-          </div>
-          <div class="ac-info">
-            <div class="ac-name">Gabriel Olímpio</div>
-            <div class="ac-meta">
-              <span class="ac-pos">Def. Midfielder</span>
-              <span class="ac-age">28 yrs</span>
-            </div>
-            <div class="ac-club">
-              <i class="fas fa-location-dot"></i>
-              Al Hala · Bahrain
-            </div>
-          </div>
-        </div>
-
-        <div class="athlete-card" data-category="senior">
-          <div class="ac-media">
-            <img src="img/9afe7c75-0e38-43d3-8289-2f54150ef7bf.jpg" alt="Pablo Vinícius" loading="lazy" />
-          </div>
-          <div class="ac-info">
-            <div class="ac-name">Pablo Vinícius</div>
-            <div class="ac-meta">
-              <span class="ac-pos">Right Winger</span>
-              <span class="ac-age">26 yrs</span>
-            </div>
-            <div class="ac-club">
-              <i class="fas fa-location-dot"></i>
-              Al Sharq · Saudi Arabia
-            </div>
-          </div>
-        </div>
-
-        <div class="athlete-card" data-category="senior">
-          <div class="ac-media">
-            <img src="img/joao.jpg" alt="João Gabriel" loading="lazy" />
-          </div>
-          <div class="ac-info">
-            <div class="ac-name">João Gabriel</div>
-            <div class="ac-meta">
-              <span class="ac-pos">Attacking Mid</span>
-              <span class="ac-age">20 yrs</span>
-            </div>
-            <div class="ac-club">
-              <i class="fas fa-location-dot"></i>
-              Darmstadt · Germany
-            </div>
-          </div>
-        </div>
-
-        <!-- YOUTH PLAYERS -->
-        <div class="athlete-card" data-category="youth">
-          <div class="ac-media">
-            <img src="img/miguel-gama2.jpg" alt="Miguel Gama" loading="lazy" />
-          </div>
-          <div class="ac-info">
-            <div class="ac-name">Miguel Gama</div>
-            <div class="ac-meta">
-              <span class="ac-pos">Right Back</span>
-              <span class="ac-age">11 yrs</span>
-            </div>
-            <div class="ac-club">
-              <i class="fas fa-location-dot"></i>
-              Flamengo · RJ
-            </div>
-          </div>
-        </div>
-
-        <div class="athlete-card" data-category="youth">
-          <div class="ac-media">
-            <img src="img/miguelzao2.jpg" alt="Miguelzao Costa" loading="lazy" />
-          </div>
-          <div class="ac-info">
-            <div class="ac-name">Miguelzao Costa</div>
-            <div class="ac-meta">
-              <span class="ac-pos">Defender</span>
-              <span class="ac-age">11 yrs</span>
-            </div>
-            <div class="ac-club">
-              <i class="fas fa-location-dot"></i>
-              Botafogo · RJ
-            </div>
-          </div>
-        </div>
-
-        <div class="athlete-card" data-category="youth">
-          <div class="ac-media">
-            <img src="img/9c86e075-1a3d-4162-a597-e5c7a8577cdb.jpg" alt="Bernardo Bezerra" loading="lazy" />
-          </div>
-          <div class="ac-info">
-            <div class="ac-name">Bernardo Bezerra</div>
-            <div class="ac-meta">
-              <span class="ac-pos">Def. Midfielder</span>
-              <span class="ac-age">15 yrs</span>
-            </div>
-            <div class="ac-club">
-              <i class="fas fa-location-dot"></i>
-              Vila Nova · GO
-            </div>
-          </div>
-        </div>
-
-        <div class="athlete-card" data-category="youth">
-          <div class="ac-media">
-            <img src="img/brenozag.jpg" alt="Breno Venturim" loading="lazy" />
-          </div>
-          <div class="ac-info">
-            <div class="ac-name">Breno Venturim</div>
-            <div class="ac-meta">
-              <span class="ac-pos">Defender</span>
-              <span class="ac-age">14 yrs</span>
-            </div>
-            <div class="ac-club">
-              <i class="fas fa-location-dot"></i>
-              Vasco da Gama · RJ
-            </div>
-          </div>
-        </div>
-
-        <div class="athlete-card" data-category="youth">
-          <div class="ac-media">
-            <img src="img/michael.jpg" alt="Michel Estrela" loading="lazy" />
-          </div>
-          <div class="ac-info">
-            <div class="ac-name">Michel Estrela</div>
-            <div class="ac-meta">
-              <span class="ac-pos">Attacking Mid</span>
-              <span class="ac-age">14 yrs</span>
-            </div>
-            <div class="ac-club">
-              <i class="fas fa-location-dot"></i>
-              Novorizontino · SP
-            </div>
-          </div>
-        </div>
-
-        <div class="athlete-card" data-category="youth">
-          <div class="ac-media">
-            <img src="img/marcelo.jpg" alt="Raillan Silva" loading="lazy" />
-          </div>
-          <div class="ac-info">
-            <div class="ac-name">Raillan Silva</div>
-            <div class="ac-meta">
-              <span class="ac-pos">Midfielder</span>
-              <span class="ac-age">14 yrs</span>
-            </div>
-            <div class="ac-club">
-              <i class="fas fa-location-dot"></i>
-              Novorizontino · SP
-            </div>
-          </div>
-        </div>
-
-        <div class="athlete-card" data-category="youth">
-          <div class="ac-media">
-            <img src="img/mathes.jpg" alt="Samuel Silva" loading="lazy" />
-          </div>
-          <div class="ac-info">
-            <div class="ac-name">Samuel Silva</div>
-            <div class="ac-meta">
-              <span class="ac-pos">Striker</span>
-              <span class="ac-age">11 yrs</span>
-            </div>
-            <div class="ac-club">
-              <i class="fas fa-location-dot"></i>
-              Botafogo · RJ
-            </div>
-          </div>
-        </div>
-
-        <div class="athlete-card" data-category="youth">
-          <div class="ac-media">
-            <img src="img/davi-sa.jpeg" alt="Davi Sá" loading="lazy" />
-          </div>
-          <div class="ac-info">
-            <div class="ac-name">Davi Sá</div>
-            <div class="ac-meta">
-              <span class="ac-pos">Midfielder</span>
-              <span class="ac-age">14 yrs</span>
-            </div>
-            <div class="ac-club">
-              <i class="fas fa-location-dot"></i>
-              Vasco da Gama · RJ
-            </div>
-          </div>
-        </div>
-
-        <div class="athlete-card" data-category="youth">
-          <div class="ac-media">
-            <img src="img/marcos-vinicius.jpg" alt="Marcos Vinicius" loading="lazy" />
-          </div>
-          <div class="ac-info">
-            <div class="ac-name">Marcos Vinicius</div>
-            <div class="ac-meta">
-              <span class="ac-pos">Midfielder</span>
-              <span class="ac-age">14 yrs</span>
-            </div>
-            <div class="ac-club">
-              <i class="fas fa-location-dot"></i>
-              Novorizontino · SP
-            </div>
-          </div>
-        </div>
-
-        <div class="athlete-card" data-category="youth">
-          <div class="ac-media">
-            <img src="img/matheus-alexandre.png" alt="Matheus Alexandre" loading="lazy" />
-          </div>
-          <div class="ac-info">
-            <div class="ac-name">Matheus Alexandre</div>
-            <div class="ac-meta">
-              <span class="ac-pos">Striker</span>
-              <span class="ac-age">14 yrs</span>
-            </div>
-            <div class="ac-club">
-              <i class="fas fa-location-dot"></i>
-              Fluminense · RJ
-            </div>
-          </div>
-        </div>
-
-        <div class="athlete-card" data-category="youth">
-          <div class="ac-media">
-            <img src="img/lucas-gabriel17.png" alt="Lucas Gabriel" loading="lazy" />
-          </div>
-          <div class="ac-info">
-            <div class="ac-name">Lucas Gabriel</div>
-            <div class="ac-meta">
-              <span class="ac-pos">Striker</span>
-              <span class="ac-age">17 yrs</span>
-            </div>
-            <div class="ac-club">
-              <i class="fas fa-location-dot"></i>
-              Fujairah FC
-            </div>
-          </div>
-        </div>
-
+    <!-- Services ticker (reuses the existing service names) -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <span>Contract Negotiation</span><i></i><span>Career Management</span><i></i><span>International Transfers</span><i></i><span>Legal Advisory</span><i></i>
+        <span>Contract Negotiation</span><i></i><span>Career Management</span><i></i><span>International Transfers</span><i></i><span>Legal Advisory</span><i></i>
       </div>
     </div>
-  </section>
 
-  <!-- ══════════════════════════════════════════
-       PARTNERS
-  ══════════════════════════════════════════ -->
-  <section id="partners" class="partners">
-    <div class="container">
-      <div class="section-header centered">
-        <p class="section-label">Trusted By</p>
-        <h2 class="section-heading">Our Partners</h2>
-      </div>
-      <div class="partners-track-wrap">
-        <div class="partners-track">
-          <div class="partner-item"><img src="img/parceriacbf.png" alt="CBF" /></div>
-          <div class="partner-item"><img src="img/parceria2.jpg" alt="Partner" /></div>
-          <div class="partner-item"><img src="img/parceriafifa.png" alt="FIFA" /></div>
-          <div class="partner-item"><img src="img/parceria3.jpg" alt="Bertolucci" /></div>
-          <div class="partner-item"><img src="img/parceria4.jpg" alt="Valadao" /></div>
-          <!-- Duplicate for infinite loop -->
-          <div class="partner-item"><img src="img/parceriacbf.png" alt="CBF" /></div>
-          <div class="partner-item"><img src="img/parceria2.jpg" alt="Partner" /></div>
-          <div class="partner-item"><img src="img/parceriafifa.png" alt="FIFA" /></div>
-          <div class="partner-item"><img src="img/parceria3.jpg" alt="Bertolucci" /></div>
-          <div class="partner-item"><img src="img/parceria4.jpg" alt="Valadao" /></div>
-        </div>
-      </div>
-    </div>
-  </section>
+    <!-- ══════════════ ABOUT ══════════════ -->
+    <section id="about" class="about section" aria-labelledby="about-title">
+      <div class="container about__grid">
+        <figure class="about__media" data-reveal="clip">
+          <div class="about__frame">
+            <img src="img/opt/empresario3-640.webp"
+                 srcset="img/opt/empresario3-640.webp 640w, img/opt/empresario3-1024.webp 1024w"
+                 sizes="(max-width: 900px) 90vw, 520px"
+                 width="640" height="960" alt="Daniel Martins" loading="lazy" decoding="async" data-parallax="-0.06" />
+          </div>
+          <span class="about__corner about__corner--tl" aria-hidden="true"></span>
+          <span class="about__corner about__corner--br" aria-hidden="true"></span>
+          <figcaption class="about-badge">
+            <svg class="i" aria-hidden="true"><use href="#i-badge" /></svg>
+            <span>Licensed Agent</span>
+          </figcaption>
+        </figure>
 
-  <!-- ══════════════════════════════════════════
-       CONTACT
-  ══════════════════════════════════════════ -->
-  <section id="contact" class="contact">
-    <div class="contact-inner">
-      <div class="contact-left">
-        <p class="section-label">Let's Talk</p>
-        <h2 class="section-heading">Ready to take your career to the next level?</h2>
-        <p class="contact-sub">
-          Whether you're an athlete seeking elite representation or a club looking for top talent — we're one message away.
-        </p>
+        <div class="about__content">
+          <p class="eyebrow" data-reveal><span class="eyebrow__n">01</span>About</p>
+          <h2 class="heading" id="about-title" data-split>Daniel Martins <em>do Carmo</em></h2>
 
-        <div class="contact-details">
-          <a href="mailto:insidefootball@gmail.com" class="cdetail">
-            <i class="fas fa-envelope"></i>
-            <span>danielmartinsc.insidefootball@gmail.com</span>
-          </a>
-          <div class="cdetail">
-            <i class="fas fa-map-marker-alt"></i>
-            <span>Rio de Janeiro — RJ, Brazil</span>
+          <p class="about-lead" data-reveal>
+            Former professional footballer turned licensed sports agent — bringing a player's instinct to every negotiation.
+          </p>
+
+          <div class="about-body" data-reveal>
+            <p>
+              Born in Rio de Janeiro, Daniel played at <strong>Fluminense</strong> and gained international experience before transitioning to agent work. In January 2022, he orchestrated the transfer of <strong>Samir Caetano to Watford FC</strong> in England — a landmark deal that cemented his place in the industry.
+            </p>
+            <p>
+              Today, Daniel leads <strong>Inside Football</strong> and co-manages <strong>Rivorelli Sports</strong>, one of Rio de Janeiro's most respected agencies. His philosophy is simple: a player's growth on the field must be matched by their development as a human being.
+            </p>
+          </div>
+
+          <ul class="about-pillars">
+            <li class="pillar" data-reveal style="--i:0">
+              <svg class="i" aria-hidden="true"><use href="#i-handshake" /></svg>
+              <span>Trust</span>
+            </li>
+            <li class="pillar" data-reveal style="--i:1">
+              <svg class="i" aria-hidden="true"><use href="#i-globe" /></svg>
+              <span>Global Reach</span>
+            </li>
+            <li class="pillar" data-reveal style="--i:2">
+              <svg class="i" aria-hidden="true"><use href="#i-shield" /></svg>
+              <span>Integrity</span>
+            </li>
+          </ul>
+
+          <div data-reveal>
+            <a href="#contact" class="btn btn--gold" data-magnetic>
+              <span class="btn__label">Get in Touch</span>
+              <span class="btn__icon" aria-hidden="true">
+                <svg class="i"><use href="#i-arrow" /></svg>
+                <svg class="i"><use href="#i-arrow" /></svg>
+              </span>
+            </a>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div class="contact-socials">
-          <button class="csocial whatsapp" onclick="abrirWhatsapp()">
-            <i class="fab fa-whatsapp"></i>
-            <span>WhatsApp</span>
-          </button>
-          <a href="https://www.instagram.com/insidefootball.service" target="_blank" rel="noopener noreferrer" class="csocial instagram">
-            <i class="fab fa-instagram"></i>
-            <span>Instagram</span>
-          </a>
+    <div class="halfway" aria-hidden="true" data-reveal="line"><span></span></div>
+
+    <!-- ══════════════ SERVICES ══════════════ -->
+    <section id="services" class="services section" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow" data-reveal><span class="eyebrow__n">02</span>What We Do</p>
+          <h2 class="heading" id="services-title" data-split>Our <em>Services</em></h2>
+        </div>
+
+        <div class="services-grid">
+          <article class="svc-card" data-reveal style="--i:0">
+            <span class="svc-card__n" aria-hidden="true">01</span>
+            <div class="svc-icon"><svg class="i" aria-hidden="true"><use href="#i-file" /></svg></div>
+            <h3>Contract Negotiation</h3>
+            <p>Full advisory support in contract negotiations with national and international clubs — always prioritising athlete welfare, transparency, and fair outcomes for all parties.</p>
+            <span class="svc-card__bar" aria-hidden="true"></span>
+          </article>
+          <article class="svc-card" data-reveal style="--i:1">
+            <span class="svc-card__n" aria-hidden="true">02</span>
+            <div class="svc-icon"><svg class="i" aria-hidden="true"><use href="#i-chart" /></svg></div>
+            <h3>Career Management</h3>
+            <p>Strategic long-term career planning with short, medium, and long-term goals — including academic development and language training to unlock global opportunities.</p>
+            <span class="svc-card__bar" aria-hidden="true"></span>
+          </article>
+          <article class="svc-card" data-reveal style="--i:2">
+            <span class="svc-card__n" aria-hidden="true">03</span>
+            <div class="svc-icon"><svg class="i" aria-hidden="true"><use href="#i-plane" /></svg></div>
+            <h3>International Transfers</h3>
+            <p>Expertise in cross-border transfers backed by a global network of trusted partners, deep regulatory knowledge, and full focus on the athlete's well-being at destination.</p>
+            <span class="svc-card__bar" aria-hidden="true"></span>
+          </article>
+          <article class="svc-card" data-reveal style="--i:3">
+            <span class="svc-card__n" aria-hidden="true">04</span>
+            <div class="svc-icon"><svg class="i" aria-hidden="true"><use href="#i-scale" /></svg></div>
+            <h3>Legal Advisory</h3>
+            <p>Specialised sports law support with a qualified legal team ensuring every deal is executed in full compliance with FIFA regulations and the athlete's best interests.</p>
+            <span class="svc-card__bar" aria-hidden="true"></span>
+          </article>
         </div>
       </div>
+    </section>
 
-      <div class="contact-right">
-        <form id="contactForm" class="contact-form" novalidate>
-          <div class="form-row">
-            <div class="form-group">
-              <label>Full Name</label>
-              <input type="text" name="name" placeholder="Your name" required />
-            </div>
-            <div class="form-group">
-              <label>Email</label>
-              <input type="email" name="email" placeholder="your@email.com" required />
-            </div>
+    <!-- ══════════════ ATHLETES ══════════════ -->
+    <section id="athletes" class="athletes section" aria-labelledby="athletes-title">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div>
+            <p class="eyebrow" data-reveal><span class="eyebrow__n">03</span>The Roster</p>
+            <h2 class="heading" id="athletes-title" data-split>Our <em>Athletes</em></h2>
           </div>
-          <div class="form-row">
-            <div class="form-group">
-              <label>Phone / WhatsApp</label>
-              <input type="tel" name="phone" placeholder="+55 21 9 0000-0000" />
-            </div>
-            <div class="form-group">
-              <label>Service</label>
-              <select name="service" required>
-                <option value="">Select service</option>
-                <option value="contract">Contract Negotiation</option>
-                <option value="career">Career Management</option>
-                <option value="transfer">International Transfer</option>
-                <option value="legal">Legal Advisory</option>
-                <option value="other">Other</option>
-              </select>
-            </div>
+
+          <div class="athletes-filter" role="group" aria-label="Filter athletes" data-reveal>
+            <span class="filter-pill" aria-hidden="true"></span>
+            <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">All <span class="filter-count" data-count="all"></span></button>
+            <button class="filter-btn" type="button" data-filter="senior" aria-pressed="false">Senior <span class="filter-count" data-count="senior"></span></button>
+            <button class="filter-btn" type="button" data-filter="youth" aria-pressed="false">Youth <span class="filter-count" data-count="youth"></span></button>
           </div>
-          <div class="form-group full">
-            <label>Message</label>
-            <textarea name="message" rows="5" placeholder="Tell us about your goals..." required></textarea>
-          </div>
-          <button type="submit" class="btn-submit">
-            <span>Send Message</span>
-            <i class="fas fa-paper-plane"></i>
-          </button>
-        </form>
+        </div>
+        <p class="sr-only" aria-live="polite" id="filter-status"></p>
+
+        <div class="athletes-grid">
+          <article class="athlete-card featured" data-category="senior">
+            <div class="ac-media">
+              <img src="img/opt/samirnovo-400.webp" srcset="img/opt/samirnovo-400.webp 400w, img/opt/samirnovo-800.webp 800w" sizes="(max-width: 640px) 92vw, (max-width: 1100px) 62vw, 620px" width="400" height="500" alt="Samir Caetano" loading="lazy" decoding="async" />
+              <span class="ac-shine" aria-hidden="true"></span>
+              <span class="ac-featured-tag">Featured</span>
+            </div>
+            <div class="ac-info">
+              <span class="ac-num" aria-hidden="true">01</span>
+              <h3 class="ac-name">Samir Caetano</h3>
+              <p class="ac-meta">
+                <span class="ac-pos">Defender</span>
+                <span class="ac-age">30 yrs</span>
+              </p>
+              <p class="ac-club">
+                <svg class="i" aria-hidden="true"><use href="#i-pin" /></svg>
+                <span>AL-NAJMAH</span>
+              </p>
+            </div>
+          </article>
+
+          <article class="athlete-card" data-category="senior">
+            <div class="ac-media">
+              <img src="img/opt/wel-silva-400.webp" srcset="img/opt/wel-silva-400.webp 400w, img/opt/wel-silva-720.webp 720w" sizes="(max-width: 640px) 46vw, (max-width: 1100px) 31vw, 300px" width="400" height="711" alt="Wellington Silva" loading="lazy" decoding="async" style="--pos:50% 30%" />
+              <span class="ac-shine" aria-hidden="true"></span>
+            </div>
+            <div class="ac-info">
+              <span class="ac-num" aria-hidden="true">02</span>
+              <h3 class="ac-name">Wellington Silva</h3>
+              <p class="ac-meta">
+                <span class="ac-pos">Attacking Mid</span>
+                <span class="ac-age">32 yrs</span>
+              </p>
+              <p class="ac-club">
+                <svg class="i" aria-hidden="true"><use href="#i-pin" /></svg>
+                <span>Qingdao Hainiu · China</span>
+              </p>
+            </div>
+          </article>
+
+          <article class="athlete-card" data-category="senior">
+            <div class="ac-media">
+              <img src="img/opt/lucas-gabriel-400.webp" srcset="img/opt/lucas-gabriel-400.webp 400w, img/opt/lucas-gabriel-800.webp 800w" sizes="(max-width: 640px) 46vw, (max-width: 1100px) 31vw, 300px" width="400" height="500" alt="Lucas Gabriel" loading="lazy" decoding="async" />
+              <span class="ac-shine" aria-hidden="true"></span>
+            </div>
+            <div class="ac-info">
+              <span class="ac-num" aria-hidden="true">03</span>
+              <h3 class="ac-name">Lucas Gabriel</h3>
+              <p class="ac-meta">
+                <span class="ac-pos">Def. Midfielder</span>
+                <span class="ac-age">24 yrs</span>
+              </p>
+              <p class="ac-club">
+                <svg class="i" aria-hidden="true"><use href="#i-pin" /></svg>
+                <span>Al Sharq</span>
+              </p>
+            </div>
+          </article>
+
+          <article class="athlete-card" data-category="senior">
+            <div class="ac-media">
+              <img src="img/opt/kisvarda-400.webp" srcset="img/opt/kisvarda-400.webp 400w, img/opt/kisvarda-800.webp 800w, img/opt/kisvarda-1072.webp 1072w" sizes="(max-width: 640px) 70vw, (max-width: 1100px) 50vw, 460px" width="400" height="290" alt="Wellington Nem" loading="lazy" decoding="async" style="--pos:62% 50%" />
+              <span class="ac-shine" aria-hidden="true"></span>
+            </div>
+            <div class="ac-info">
+              <span class="ac-num" aria-hidden="true">04</span>
+              <h3 class="ac-name">Wellington Nem</h3>
+              <p class="ac-meta">
+                <span class="ac-pos">Attacking Mid</span>
+                <span class="ac-age">33 yrs</span>
+              </p>
+              <p class="ac-club">
+                <svg class="i" aria-hidden="true"><use href="#i-pin" /></svg>
+                <span>Figueirense · SC</span>
+              </p>
+            </div>
+          </article>
+
+          <article class="athlete-card" data-category="senior">
+            <div class="ac-media">
+              <img src="img/opt/denilsonnovo-400.webp" srcset="img/opt/denilsonnovo-400.webp 400w, img/opt/denilsonnovo-800.webp 800w" sizes="(max-width: 640px) 46vw, (max-width: 1100px) 31vw, 300px" width="400" height="500" alt="Denilson Rodrigues" loading="lazy" decoding="async" />
+              <span class="ac-shine" aria-hidden="true"></span>
+            </div>
+            <div class="ac-info">
+              <span class="ac-num" aria-hidden="true">05</span>
+              <h3 class="ac-name">Denilson Rodrigues</h3>
+              <p class="ac-meta">
+                <span class="ac-pos">Midfielder</span>
+                <span class="ac-age">24 yrs</span>
+              </p>
+              <p class="ac-club">
+                <svg class="i" aria-hidden="true"><use href="#i-pin" /></svg>
+                <span>C.A. Atenas</span>
+              </p>
+            </div>
+          </article>
+
+          <article class="athlete-card" data-category="senior">
+            <div class="ac-media">
+              <img src="img/opt/gabriel-olimpio-400.webp" srcset="img/opt/gabriel-olimpio-400.webp 400w, img/opt/gabriel-olimpio-800.webp 800w" sizes="(max-width: 640px) 46vw, (max-width: 1100px) 31vw, 300px" width="400" height="462" alt="Gabriel Olímpio" loading="lazy" decoding="async" />
+              <span class="ac-shine" aria-hidden="true"></span>
+            </div>
+            <div class="ac-info">
+              <span class="ac-num" aria-hidden="true">06</span>
+              <h3 class="ac-name">Gabriel Olímpio</h3>
+              <p class="ac-meta">
+                <span class="ac-pos">Def. Midfielder</span>
+                <span class="ac-age">28 yrs</span>
+              </p>
+              <p class="ac-club">
+                <svg class="i" aria-hidden="true"><use href="#i-pin" /></svg>
+                <span>Al Hala · Bahrain</span>
+              </p>
+            </div>
+          </article>
+
+          <article class="athlete-card" data-category="senior">
+            <div class="ac-media">
+              <img src="img/opt/9afe7c75-0e38-43d3-8289-2f54150ef7bf-400.webp" srcset="img/opt/9afe7c75-0e38-43d3-8289-2f54150ef7bf-400.webp 400w, img/opt/9afe7c75-0e38-43d3-8289-2f54150ef7bf-800.webp 800w" sizes="(max-width: 640px) 46vw, (max-width: 1100px) 31vw, 300px" width="400" height="601" alt="Pablo Vinícius" loading="lazy" decoding="async" style="--pos:50% 40%" />
+              <span class="ac-shine" aria-hidden="true"></span>
+            </div>
+            <div class="ac-info">
+              <span class="ac-num" aria-hidden="true">07</span>
+              <h3 class="ac-name">Pablo Vinícius</h3>
+              <p class="ac-meta">
+                <span class="ac-pos">Right Winger</span>
+                <span class="ac-age">26 yrs</span>
+              </p>
+              <p class="ac-club">
+                <svg class="i" aria-hidden="true"><use href="#i-pin" /></svg>
+                <span>Al Sharq · Saudi Arabia</span>
+              </p>
+            </div>
+          </article>
+
+          <article class="athlete-card" data-category="senior">
+            <div class="ac-media">
+              <img src="img/opt/joao-400.webp" srcset="img/opt/joao-400.webp 400w, img/opt/joao-800.webp 800w" sizes="(max-width: 640px) 46vw, (max-width: 1100px) 31vw, 300px" width="400" height="533" alt="João Gabriel" loading="lazy" decoding="async" />
+              <span class="ac-shine" aria-hidden="true"></span>
+            </div>
+            <div class="ac-info">
+              <span class="ac-num" aria-hidden="true">08</span>
+              <h3 class="ac-name">João Gabriel</h3>
+              <p class="ac-meta">
+                <span class="ac-pos">Attacking Mid</span>
+                <span class="ac-age">20 yrs</span>
+              </p>
+              <p class="ac-club">
+                <svg class="i" aria-hidden="true"><use href="#i-pin" /></svg>
+                <span>Darmstadt · Germany</span>
+              </p>
+            </div>
+          </article>
+
+          <article class="athlete-card" data-category="youth">
+            <div class="ac-media">
+              <img src="img/opt/miguel-gama2-400.webp" srcset="img/opt/miguel-gama2-400.webp 400w, img/opt/miguel-gama2-800.webp 800w" sizes="(max-width: 640px) 46vw, (max-width: 1100px) 31vw, 300px" width="400" height="554" alt="Miguel Gama" loading="lazy" decoding="async" />
+              <span class="ac-shine" aria-hidden="true"></span>
+            </div>
+            <div class="ac-info">
+              <span class="ac-num" aria-hidden="true">09</span>
+              <h3 class="ac-name">Miguel Gama</h3>
+              <p class="ac-meta">
+                <span class="ac-pos">Right Back</span>
+                <span class="ac-age">11 yrs</span>
+              </p>
+              <p class="ac-club">
+                <svg class="i" aria-hidden="true"><use href="#i-pin" /></svg>
+                <span>Flamengo · RJ</span>
+              </p>
+            </div>
+          </article>
+
+          <article class="athlete-card" data-category="youth">
+            <div class="ac-media">
+              <img src="img/opt/miguelzao2-400.webp" srcset="img/opt/miguelzao2-400.webp 400w, img/opt/miguelzao2-800.webp 800w" sizes="(max-width: 640px) 46vw, (max-width: 1100px) 31vw, 300px" width="400" height="500" alt="Miguelzao Costa" loading="lazy" decoding="async" />
+              <span class="ac-shine" aria-hidden="true"></span>
+            </div>
+            <div class="ac-info">
+              <span class="ac-num" aria-hidden="true">10</span>
+              <h3 class="ac-name">Miguelzao Costa</h3>
+              <p class="ac-meta">
+                <span class="ac-pos">Defender</span>
+                <span class="ac-age">11 yrs</span>
+              </p>
+              <p class="ac-club">
+                <svg class="i" aria-hidden="true"><use href="#i-pin" /></svg>
+                <span>Botafogo · RJ</span>
+              </p>
+            </div>
+          </article>
+
+          <article class="athlete-card" data-category="youth">
+            <div class="ac-media">
+              <img src="img/opt/9c86e075-1a3d-4162-a597-e5c7a8577cdb-400.webp" srcset="img/opt/9c86e075-1a3d-4162-a597-e5c7a8577cdb-400.webp 400w, img/opt/9c86e075-1a3d-4162-a597-e5c7a8577cdb-800.webp 800w, img/opt/9c86e075-1a3d-4162-a597-e5c7a8577cdb-1200.webp 1200w" sizes="(max-width: 640px) 70vw, (max-width: 1100px) 50vw, 460px" width="400" height="267" alt="Bernardo Bezerra" loading="lazy" decoding="async" style="--pos:40% 50%" />
+              <span class="ac-shine" aria-hidden="true"></span>
+            </div>
+            <div class="ac-info">
+              <span class="ac-num" aria-hidden="true">11</span>
+              <h3 class="ac-name">Bernardo Bezerra</h3>
+              <p class="ac-meta">
+                <span class="ac-pos">Def. Midfielder</span>
+                <span class="ac-age">15 yrs</span>
+              </p>
+              <p class="ac-club">
+                <svg class="i" aria-hidden="true"><use href="#i-pin" /></svg>
+                <span>Vila Nova · GO</span>
+              </p>
+            </div>
+          </article>
+
+          <article class="athlete-card" data-category="youth">
+            <div class="ac-media">
+              <img src="img/opt/brenozag-400.webp" srcset="img/opt/brenozag-400.webp 400w, img/opt/brenozag-800.webp 800w" sizes="(max-width: 640px) 46vw, (max-width: 1100px) 31vw, 300px" width="400" height="533" alt="Breno Venturim" loading="lazy" decoding="async" />
+              <span class="ac-shine" aria-hidden="true"></span>
+            </div>
+            <div class="ac-info">
+              <span class="ac-num" aria-hidden="true">12</span>
+              <h3 class="ac-name">Breno Venturim</h3>
+              <p class="ac-meta">
+                <span class="ac-pos">Defender</span>
+                <span class="ac-age">14 yrs</span>
+              </p>
+              <p class="ac-club">
+                <svg class="i" aria-hidden="true"><use href="#i-pin" /></svg>
+                <span>Vasco da Gama · RJ</span>
+              </p>
+            </div>
+          </article>
+
+          <article class="athlete-card" data-category="youth">
+            <div class="ac-media">
+              <img src="img/opt/michael-400.webp" srcset="img/opt/michael-400.webp 400w, img/opt/michael-800.webp 800w" sizes="(max-width: 640px) 46vw, (max-width: 1100px) 31vw, 300px" width="400" height="533" alt="Michel Estrela" loading="lazy" decoding="async" />
+              <span class="ac-shine" aria-hidden="true"></span>
+            </div>
+            <div class="ac-info">
+              <span class="ac-num" aria-hidden="true">13</span>
+              <h3 class="ac-name">Michel Estrela</h3>
+              <p class="ac-meta">
+                <span class="ac-pos">Attacking Mid</span>
+                <span class="ac-age">14 yrs</span>
+              </p>
+              <p class="ac-club">
+                <svg class="i" aria-hidden="true"><use href="#i-pin" /></svg>
+                <span>Novorizontino · SP</span>
+              </p>
+            </div>
+          </article>
+
+          <article class="athlete-card" data-category="youth">
+            <div class="ac-media">
+              <img src="img/opt/marcelo-400.webp" srcset="img/opt/marcelo-400.webp 400w, img/opt/marcelo-800.webp 800w" sizes="(max-width: 640px) 46vw, (max-width: 1100px) 31vw, 300px" width="400" height="533" alt="Raillan Silva" loading="lazy" decoding="async" />
+              <span class="ac-shine" aria-hidden="true"></span>
+            </div>
+            <div class="ac-info">
+              <span class="ac-num" aria-hidden="true">14</span>
+              <h3 class="ac-name">Raillan Silva</h3>
+              <p class="ac-meta">
+                <span class="ac-pos">Midfielder</span>
+                <span class="ac-age">14 yrs</span>
+              </p>
+              <p class="ac-club">
+                <svg class="i" aria-hidden="true"><use href="#i-pin" /></svg>
+                <span>Novorizontino · SP</span>
+              </p>
+            </div>
+          </article>
+
+          <article class="athlete-card" data-category="youth">
+            <div class="ac-media">
+              <img src="img/opt/mathes-400.webp" srcset="img/opt/mathes-400.webp 400w, img/opt/mathes-800.webp 800w" sizes="(max-width: 640px) 46vw, (max-width: 1100px) 31vw, 300px" width="400" height="500" alt="Samuel Silva" loading="lazy" decoding="async" />
+              <span class="ac-shine" aria-hidden="true"></span>
+            </div>
+            <div class="ac-info">
+              <span class="ac-num" aria-hidden="true">15</span>
+              <h3 class="ac-name">Samuel Silva</h3>
+              <p class="ac-meta">
+                <span class="ac-pos">Striker</span>
+                <span class="ac-age">11 yrs</span>
+              </p>
+              <p class="ac-club">
+                <svg class="i" aria-hidden="true"><use href="#i-pin" /></svg>
+                <span>Botafogo · RJ</span>
+              </p>
+            </div>
+          </article>
+
+          <article class="athlete-card" data-category="youth">
+            <div class="ac-media">
+              <img src="img/opt/davi-sa-400.webp" srcset="img/opt/davi-sa-400.webp 400w, img/opt/davi-sa-800.webp 800w" sizes="(max-width: 640px) 46vw, (max-width: 1100px) 31vw, 300px" width="400" height="540" alt="Davi Sá" loading="lazy" decoding="async" />
+              <span class="ac-shine" aria-hidden="true"></span>
+            </div>
+            <div class="ac-info">
+              <span class="ac-num" aria-hidden="true">16</span>
+              <h3 class="ac-name">Davi Sá</h3>
+              <p class="ac-meta">
+                <span class="ac-pos">Midfielder</span>
+                <span class="ac-age">14 yrs</span>
+              </p>
+              <p class="ac-club">
+                <svg class="i" aria-hidden="true"><use href="#i-pin" /></svg>
+                <span>Vasco da Gama · RJ</span>
+              </p>
+            </div>
+          </article>
+
+          <article class="athlete-card" data-category="youth">
+            <div class="ac-media">
+              <img src="img/opt/marcos-vinicius-400.webp" srcset="img/opt/marcos-vinicius-400.webp 400w, img/opt/marcos-vinicius-800.webp 800w" sizes="(max-width: 640px) 46vw, (max-width: 1100px) 31vw, 300px" width="400" height="534" alt="Marcos Vinicius" loading="lazy" decoding="async" />
+              <span class="ac-shine" aria-hidden="true"></span>
+            </div>
+            <div class="ac-info">
+              <span class="ac-num" aria-hidden="true">17</span>
+              <h3 class="ac-name">Marcos Vinicius</h3>
+              <p class="ac-meta">
+                <span class="ac-pos">Midfielder</span>
+                <span class="ac-age">14 yrs</span>
+              </p>
+              <p class="ac-club">
+                <svg class="i" aria-hidden="true"><use href="#i-pin" /></svg>
+                <span>Novorizontino · SP</span>
+              </p>
+            </div>
+          </article>
+
+          <article class="athlete-card" data-category="youth">
+            <div class="ac-media">
+              <img src="img/opt/matheus-alexandre-400.webp" srcset="img/opt/matheus-alexandre-400.webp 400w, img/opt/matheus-alexandre-800.webp 800w" sizes="(max-width: 640px) 46vw, (max-width: 1100px) 31vw, 300px" width="400" height="533" alt="Matheus Alexandre" loading="lazy" decoding="async" />
+              <span class="ac-shine" aria-hidden="true"></span>
+            </div>
+            <div class="ac-info">
+              <span class="ac-num" aria-hidden="true">18</span>
+              <h3 class="ac-name">Matheus Alexandre</h3>
+              <p class="ac-meta">
+                <span class="ac-pos">Striker</span>
+                <span class="ac-age">14 yrs</span>
+              </p>
+              <p class="ac-club">
+                <svg class="i" aria-hidden="true"><use href="#i-pin" /></svg>
+                <span>Fluminense · RJ</span>
+              </p>
+            </div>
+          </article>
+
+          <article class="athlete-card" data-category="youth">
+            <div class="ac-media">
+              <img src="img/opt/lucas-gabriel17-400.webp" srcset="img/opt/lucas-gabriel17-400.webp 400w, img/opt/lucas-gabriel17-800.webp 800w" sizes="(max-width: 640px) 46vw, (max-width: 1100px) 31vw, 300px" width="400" height="500" alt="Lucas Gabriel" loading="lazy" decoding="async" />
+              <span class="ac-shine" aria-hidden="true"></span>
+            </div>
+            <div class="ac-info">
+              <span class="ac-num" aria-hidden="true">19</span>
+              <h3 class="ac-name">Lucas Gabriel</h3>
+              <p class="ac-meta">
+                <span class="ac-pos">Striker</span>
+                <span class="ac-age">17 yrs</span>
+              </p>
+              <p class="ac-club">
+                <svg class="i" aria-hidden="true"><use href="#i-pin" /></svg>
+                <span>Fujairah FC</span>
+              </p>
+            </div>
+          </article>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ══════════════════════════════════════════
-       FOOTER
-  ══════════════════════════════════════════ -->
+    <!-- ══════════════ PARTNERS ══════════════ -->
+    <section id="partners" class="partners section" aria-labelledby="partners-title">
+      <div class="container">
+        <div class="section-head section-head--center">
+          <p class="eyebrow" data-reveal><span class="eyebrow__n">04</span>Trusted By</p>
+          <h2 class="heading" id="partners-title" data-split>Our <em>Partners</em></h2>
+        </div>
+      </div>
+      <div class="partners-track-wrap" data-reveal>
+        <ul class="partners-track">
+          <li class="partner-item partner-item--cbf"><img src="img/opt/partner-cbf.webp" alt="CBF" width="97" height="160" loading="lazy" decoding="async" /></li>
+          <li class="partner-item partner-item--rivorelli"><img src="img/opt/partner-rivorelli.webp" alt="Partner" width="207" height="160" loading="lazy" decoding="async" /></li>
+          <li class="partner-item partner-item--fifa"><img src="img/opt/partner-fifa.webp" alt="FIFA" width="487" height="160" loading="lazy" decoding="async" /></li>
+          <li class="partner-item partner-item--bertolucci"><img src="img/opt/partner-bertolucci.webp" alt="Bertolucci" width="280" height="60" loading="lazy" decoding="async" /></li>
+          <li class="partner-item partner-item--valladao"><img src="img/opt/partner-valladao.webp" alt="Valadao" width="233" height="160" loading="lazy" decoding="async" /></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ══════════════ CONTACT ══════════════ -->
+    <section id="contact" class="contact section" aria-labelledby="contact-title">
+      <div class="contact__glow" aria-hidden="true"></div>
+      <div class="container contact-inner">
+        <div class="contact-left">
+          <p class="eyebrow" data-reveal><span class="eyebrow__n">05</span>Let's Talk</p>
+          <h2 class="heading heading--contact" id="contact-title" data-split>Ready to take your career to the <em>next level?</em></h2>
+          <p class="contact-sub" data-reveal>
+            Whether you're an athlete seeking elite representation or a club looking for top talent — we're one message away.
+          </p>
+
+          <div class="contact-socials" data-reveal>
+            <a href="https://wa.me/5521983969272?text=Ol%C3%A1%20Daniel%21%20Vi%20seu%20site%20e%20gostaria%20de%20conversar%20sobre%20representa%C3%A7%C3%A3o%20esportiva." target="_blank" rel="noopener noreferrer" class="csocial whatsapp js-whatsapp">
+              <svg class="i" aria-hidden="true"><use href="#i-whatsapp" /></svg>
+              <span>WhatsApp</span>
+              <svg class="i csocial__go" aria-hidden="true"><use href="#i-arrow-ur" /></svg>
+            </a>
+            <a href="https://www.instagram.com/insidefootball.service" target="_blank" rel="noopener noreferrer" class="csocial instagram">
+              <svg class="i" aria-hidden="true"><use href="#i-instagram" /></svg>
+              <span>Instagram</span>
+              <svg class="i csocial__go" aria-hidden="true"><use href="#i-arrow-ur" /></svg>
+            </a>
+          </div>
+
+          <ul class="contact-details" data-reveal>
+            <li>
+              <a href="mailto:insidefootball@gmail.com" class="cdetail">
+                <span class="cdetail__icon"><svg class="i" aria-hidden="true"><use href="#i-mail" /></svg></span>
+                <span>danielmartinsc.insidefootball@gmail.com</span>
+              </a>
+            </li>
+            <li>
+              <div class="cdetail">
+                <span class="cdetail__icon"><svg class="i" aria-hidden="true"><use href="#i-pin" /></svg></span>
+                <span>Rio de Janeiro — RJ, Brazil</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="contact-right" data-reveal>
+          <form id="contactForm" class="contact-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="f-name">Full Name</label>
+                <input id="f-name" type="text" name="name" placeholder="Your name" autocomplete="name" required />
+                <span class="form-error" id="f-name-err"></span>
+              </div>
+              <div class="form-group">
+                <label for="f-email">Email</label>
+                <input id="f-email" type="email" name="email" placeholder="your@email.com" autocomplete="email" inputmode="email" required />
+                <span class="form-error" id="f-email-err"></span>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="f-phone">Phone / WhatsApp</label>
+                <input id="f-phone" type="tel" name="phone" placeholder="+55 21 9 0000-0000" autocomplete="tel" inputmode="tel" />
+              </div>
+              <div class="form-group">
+                <label for="f-service">Service</label>
+                <div class="select-wrap">
+                  <select id="f-service" name="service" required>
+                    <option value="">Select service</option>
+                    <option value="contract">Contract Negotiation</option>
+                    <option value="career">Career Management</option>
+                    <option value="transfer">International Transfer</option>
+                    <option value="legal">Legal Advisory</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+                <span class="form-error" id="f-service-err"></span>
+              </div>
+            </div>
+            <div class="form-group full">
+              <label for="f-message">Message</label>
+              <textarea id="f-message" name="message" rows="5" placeholder="Tell us about your goals..." required></textarea>
+              <span class="form-error" id="f-message-err"></span>
+            </div>
+            <button type="submit" class="btn btn--gold btn-submit">
+              <span class="btn__label">Send Message</span>
+              <span class="btn__icon" aria-hidden="true">
+                <svg class="i"><use href="#i-send" /></svg>
+                <svg class="i"><use href="#i-send" /></svg>
+              </span>
+            </button>
+            <p class="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ══════════════ FOOTER ══════════════ -->
   <footer class="footer">
-    <div class="footer-inner">
-      <div class="footer-brand">
-        <span class="logo-main">DANIEL MARTINS</span>
-        <span class="logo-tag">INSIDE FOOTBALL</span>
-        <p>Elite career management for professional footballers. Licensed. Trusted. Global.</p>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a href="#home" class="brand" aria-label="Daniel Martins — Inside Football, back to top">
+            <svg class="brand__mark" aria-hidden="true"><use href="#i-logo" /></svg>
+            <span class="brand__text">
+              <span class="logo-main">DANIEL MARTINS</span>
+              <span class="logo-tag">INSIDE FOOTBALL</span>
+            </span>
+          </a>
+          <p>Elite career management for professional footballers. Licensed. Trusted. Global.</p>
+        </div>
+
+        <nav class="footer-nav" aria-label="Footer">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#athletes">Athletes</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="footer-social">
+          <a href="https://wa.me/5521983969272?text=Ol%C3%A1%20Daniel%21%20Vi%20seu%20site%20e%20gostaria%20de%20conversar%20sobre%20representa%C3%A7%C3%A3o%20esportiva." target="_blank" rel="noopener noreferrer" class="footer-soc-btn js-whatsapp" aria-label="WhatsApp">
+            <svg class="i" aria-hidden="true"><use href="#i-whatsapp" /></svg>
+          </a>
+          <a href="https://www.instagram.com/insidefootball.service" target="_blank" rel="noopener noreferrer" class="footer-soc-btn" aria-label="Instagram">
+            <svg class="i" aria-hidden="true"><use href="#i-instagram" /></svg>
+          </a>
+          <a href="#home" class="footer-soc-btn footer-top" aria-label="Back to top">
+            <svg class="i" aria-hidden="true"><use href="#i-arrow-up" /></svg>
+          </a>
+        </div>
       </div>
 
-      <div class="footer-nav">
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#services">Services</a>
-        <a href="#athletes">Athletes</a>
-        <a href="#contact">Contact</a>
-      </div>
+      <p class="footer-wordmark" aria-hidden="true">Inside Football</p>
 
-      <div class="footer-social">
-        <button class="footer-soc-btn" onclick="abrirWhatsapp()" aria-label="WhatsApp">
-          <i class="fab fa-whatsapp"></i>
-        </button>
-        <a href="https://www.instagram.com/insidefootball.service" target="_blank" rel="noopener noreferrer" class="footer-soc-btn" aria-label="Instagram">
-          <i class="fab fa-instagram"></i>
-        </a>
+      <div class="footer-bottom">
+        <p>&copy; 2025 Inside Football — Daniel Martins. All rights reserved.</p>
       </div>
-    </div>
-
-    <div class="footer-bottom">
-      <p>&copy; 2025 Inside Football — Daniel Martins. All rights reserved.</p>
     </div>
   </footer>
 
   <!-- WhatsApp Floating Button -->
-  <a class="float-whatsapp" onclick="abrirWhatsapp()" aria-label="Chat on WhatsApp">
-    <i class="fab fa-whatsapp"></i>
+  <a class="float-whatsapp js-whatsapp" href="https://wa.me/5521983969272?text=Ol%C3%A1%20Daniel%21%20Vi%20seu%20site%20e%20gostaria%20de%20conversar%20sobre%20representa%C3%A7%C3%A3o%20esportiva." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+    <svg class="i" aria-hidden="true"><use href="#i-whatsapp" /></svg>
+    <span class="float-whatsapp__label" aria-hidden="true">Chat on WhatsApp</span>
   </a>
 
-  <script src="script.js"></script>
+  <script src="script.js" defer></script>
 </body>
 </html>
