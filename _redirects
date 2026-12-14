@@ -1,0 +1,4 @@
+# Netlify: internal docs and QA scripts are not part of the public site
+/docs/*      /404  404!
+/tests/*     /404  404!
+/README.md   /404  404!

@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /docs/
+Disallow: /tests/
 
 Sitemap: https://insidefootbal.netlify.app/sitemap.xml
