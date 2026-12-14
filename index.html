@@ -94,16 +94,23 @@
 
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- First-visit intro (decorative, max ~1.2s, skipped on reduced motion and repeat visits) -->
+  <!-- First-visit intro: floodlights power on, gold lines converge into the Inside Football mark,
+       then the "tunnel" opens onto the hero. ~1.3s, skippable, once per session, off with reduced motion. -->
   <div class="intro-screen" aria-hidden="true">
+    <div class="intro-screen__door intro-screen__door--top"></div>
+    <div class="intro-screen__door intro-screen__door--bottom"></div>
+    <div class="intro-screen__beam intro-screen__beam--l"></div>
+    <div class="intro-screen__beam intro-screen__beam--r"></div>
     <div class="intro-screen__inner">
       <svg class="intro-screen__mark" viewBox="0 0 64 64">
+        <circle class="im-glow" cx="32" cy="32" r="30" />
         <circle class="im-ring" cx="32" cy="32" r="29" />
-        <g class="im-arrow im-arrow--1"><path d="M32 11v15.5" /><path d="m25.5 20 6.5 6.5 6.5-6.5" /></g>
-        <g class="im-arrow im-arrow--2"><path d="M32 11v15.5" /><path d="m25.5 20 6.5 6.5 6.5-6.5" /></g>
-        <g class="im-arrow im-arrow--3"><path d="M32 11v15.5" /><path d="m25.5 20 6.5 6.5 6.5-6.5" /></g>
+        <g class="im-arrow im-arrow--1"><path class="im-trail" d="M32 -420V26.5" /><path class="im-head" d="m25.5 20 6.5 6.5 6.5-6.5" /></g>
+        <g class="im-arrow im-arrow--2"><path class="im-trail" d="M32 -420V26.5" /><path class="im-head" d="m25.5 20 6.5 6.5 6.5-6.5" /></g>
+        <g class="im-arrow im-arrow--3"><path class="im-trail" d="M32 -420V26.5" /><path class="im-head" d="m25.5 20 6.5 6.5 6.5-6.5" /></g>
       </svg>
       <span class="intro-screen__word">Inside Football</span>
+      <span class="intro-screen__rule"></span>
     </div>
   </div>
 
@@ -113,7 +120,14 @@
   <header class="navbar" id="navbar">
     <nav class="nav-inner" aria-label="Main">
       <a href="#home" class="brand" aria-label="Daniel Martins — Inside Football, back to top">
-        <svg class="brand__mark" aria-hidden="true"><use href="#i-logo" /></svg>
+        <svg class="brand__mark brand__mark--live" viewBox="0 0 64 64" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <circle class="bm-ring" cx="32" cy="32" r="29" stroke-width="3" />
+            <g class="bm-arrow" stroke-width="4"><path d="M32 11v15.5" /><path d="m25.5 20 6.5 6.5 6.5-6.5" /></g>
+            <g class="bm-arrow" stroke-width="4" style="--r:120deg"><path d="M32 11v15.5" /><path d="m25.5 20 6.5 6.5 6.5-6.5" /></g>
+            <g class="bm-arrow" stroke-width="4" style="--r:240deg"><path d="M32 11v15.5" /><path d="m25.5 20 6.5 6.5 6.5-6.5" /></g>
+          </g>
+        </svg>
         <span class="brand__text">
           <span class="logo-main">DANIEL MARTINS</span>
           <span class="logo-tag">INSIDE FOOTBALL</span>
@@ -154,6 +168,8 @@
       <div class="hero__bg" aria-hidden="true">
         <div class="hero__flood hero__flood--l"></div>
         <div class="hero__flood hero__flood--r"></div>
+        <span class="hero__flare hero__flare--l"></span>
+        <span class="hero__flare hero__flare--r"></span>
         <div class="hero__spot"></div>
         <svg class="hero__pitch" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice">
           <g fill="none" stroke="currentColor" stroke-width="2">
@@ -168,10 +184,12 @@
           </g>
           <circle cx="600" cy="350" r="5" fill="currentColor" />
         </svg>
+        <canvas class="hero__particles"></canvas>
         <svg class="hero__watermark"><use href="#i-logo" /></svg>
       </div>
 
       <div class="hero__wall" aria-hidden="true">
+        <span class="hero__sweep"></span>
         <div class="wall">
           <div class="wall__col wall__col--1">
             <div class="wall__track">
@@ -341,6 +359,32 @@
     <!-- ══════════════ SERVICES ══════════════ -->
     <section id="services" class="services section" aria-labelledby="services-title">
       <div class="container">
+        <!-- Tactical board: decorative, draws itself when the section enters the viewport -->
+        <svg class="tactics-board" viewBox="0 0 560 280" aria-hidden="true" data-reveal="draw">
+          <g class="tb-pitch" fill="none" stroke-width="1.2">
+            <rect x="2" y="2" width="556" height="276" rx="4" />
+            <path d="M280 2v276" />
+            <circle cx="280" cy="140" r="42" />
+            <rect x="2" y="70" width="70" height="140" />
+            <rect x="488" y="70" width="70" height="140" />
+          </g>
+          <g class="tb-play" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path class="tb-line tb-line--1" d="M120 210C170 160 210 150 262 152" />
+            <path class="tb-line tb-line--2" d="M298 128C350 92 400 82 452 96" />
+            <path class="tb-run tb-run--1" d="M150 80C220 60 300 58 380 70" />
+            <path class="tb-run tb-run--2" d="M400 200C440 190 466 170 478 140" />
+            <path class="tb-head tb-line--1" d="m252 144 12 8-12 7" />
+            <path class="tb-head tb-line--2" d="m442 88 12 9-13 6" />
+          </g>
+          <g class="tb-marks">
+            <circle class="tb-dot tb-dot--gold" cx="120" cy="210" r="7" />
+            <circle class="tb-dot tb-dot--gold" cx="298" cy="128" r="7" />
+            <circle class="tb-dot" cx="150" cy="80" r="7" />
+            <circle class="tb-dot" cx="400" cy="200" r="7" />
+            <path class="tb-x" d="M466 46l12 12m0-12-12 12M510 150l12 12m0-12-12 12" />
+          </g>
+        </svg>
+
         <div class="section-head">
           <p class="eyebrow" data-reveal><span class="eyebrow__n">02</span>What We Do</p>
           <h2 class="heading" id="services-title" data-split>Our <em>Services</em></h2>
@@ -398,15 +442,22 @@
         <p class="sr-only" aria-live="polite" id="filter-status"></p>
 
         <div class="athletes-grid">
+          <div class="roster-group" data-category="senior">
+            <h3 class="roster-group__label">Senior</h3>
+            <span class="roster-group__count" aria-hidden="true">08</span>
+            <span class="roster-group__line" aria-hidden="true"></span>
+          </div>
+
           <article class="athlete-card featured" data-category="senior">
             <div class="ac-media">
               <img src="img/opt/samirnovo-400.webp" srcset="img/opt/samirnovo-400.webp 400w, img/opt/samirnovo-800.webp 800w" sizes="(max-width: 640px) 92vw, (max-width: 1100px) 62vw, 620px" width="400" height="500" alt="Samir Caetano" loading="lazy" decoding="async" />
               <span class="ac-shine" aria-hidden="true"></span>
               <span class="ac-featured-tag">Featured</span>
+              <span class="ac-cat ac-cat--senior">Senior</span>
             </div>
             <div class="ac-info">
               <span class="ac-num" aria-hidden="true">01</span>
-              <h3 class="ac-name">Samir Caetano</h3>
+              <h4 class="ac-name">Samir Caetano</h4>
               <p class="ac-meta">
                 <span class="ac-pos">Defender</span>
                 <span class="ac-age">30 yrs</span>
@@ -422,10 +473,11 @@
             <div class="ac-media">
               <img src="img/opt/wel-silva-400.webp" srcset="img/opt/wel-silva-400.webp 400w, img/opt/wel-silva-720.webp 720w" sizes="(max-width: 640px) 46vw, (max-width: 1100px) 31vw, 300px" width="400" height="711" alt="Wellington Silva" loading="lazy" decoding="async" style="--pos:50% 30%" />
               <span class="ac-shine" aria-hidden="true"></span>
+              <span class="ac-cat ac-cat--senior">Senior</span>
             </div>
             <div class="ac-info">
               <span class="ac-num" aria-hidden="true">02</span>
-              <h3 class="ac-name">Wellington Silva</h3>
+              <h4 class="ac-name">Wellington Silva</h4>
               <p class="ac-meta">
                 <span class="ac-pos">Attacking Mid</span>
                 <span class="ac-age">32 yrs</span>
@@ -441,10 +493,11 @@
             <div class="ac-media">
               <img src="img/opt/lucas-gabriel-400.webp" srcset="img/opt/lucas-gabriel-400.webp 400w, img/opt/lucas-gabriel-800.webp 800w" sizes="(max-width: 640px) 46vw, (max-width: 1100px) 31vw, 300px" width="400" height="500" alt="Lucas Gabriel" loading="lazy" decoding="async" />
               <span class="ac-shine" aria-hidden="true"></span>
+              <span class="ac-cat ac-cat--senior">Senior</span>
             </div>
             <div class="ac-info">
               <span class="ac-num" aria-hidden="true">03</span>
-              <h3 class="ac-name">Lucas Gabriel</h3>
+              <h4 class="ac-name">Lucas Gabriel</h4>
               <p class="ac-meta">
                 <span class="ac-pos">Def. Midfielder</span>
                 <span class="ac-age">24 yrs</span>
@@ -460,10 +513,11 @@
             <div class="ac-media">
               <img src="img/opt/kisvarda-400.webp" srcset="img/opt/kisvarda-400.webp 400w, img/opt/kisvarda-800.webp 800w, img/opt/kisvarda-1072.webp 1072w" sizes="(max-width: 640px) 70vw, (max-width: 1100px) 50vw, 460px" width="400" height="290" alt="Wellington Nem" loading="lazy" decoding="async" style="--pos:62% 50%" />
               <span class="ac-shine" aria-hidden="true"></span>
+              <span class="ac-cat ac-cat--senior">Senior</span>
             </div>
             <div class="ac-info">
               <span class="ac-num" aria-hidden="true">04</span>
-              <h3 class="ac-name">Wellington Nem</h3>
+              <h4 class="ac-name">Wellington Nem</h4>
               <p class="ac-meta">
                 <span class="ac-pos">Attacking Mid</span>
                 <span class="ac-age">33 yrs</span>
@@ -479,10 +533,11 @@
             <div class="ac-media">
               <img src="img/opt/denilsonnovo-400.webp" srcset="img/opt/denilsonnovo-400.webp 400w, img/opt/denilsonnovo-800.webp 800w" sizes="(max-width: 640px) 46vw, (max-width: 1100px) 31vw, 300px" width="400" height="500" alt="Denilson Rodrigues" loading="lazy" decoding="async" />
               <span class="ac-shine" aria-hidden="true"></span>
+              <span class="ac-cat ac-cat--senior">Senior</span>
             </div>
             <div class="ac-info">
               <span class="ac-num" aria-hidden="true">05</span>
-              <h3 class="ac-name">Denilson Rodrigues</h3>
+              <h4 class="ac-name">Denilson Rodrigues</h4>
               <p class="ac-meta">
                 <span class="ac-pos">Midfielder</span>
                 <span class="ac-age">24 yrs</span>
@@ -498,10 +553,11 @@
             <div class="ac-media">
               <img src="img/opt/gabriel-olimpio-400.webp" srcset="img/opt/gabriel-olimpio-400.webp 400w, img/opt/gabriel-olimpio-800.webp 800w" sizes="(max-width: 640px) 46vw, (max-width: 1100px) 31vw, 300px" width="400" height="462" alt="Gabriel Olímpio" loading="lazy" decoding="async" />
               <span class="ac-shine" aria-hidden="true"></span>
+              <span class="ac-cat ac-cat--senior">Senior</span>
             </div>
             <div class="ac-info">
               <span class="ac-num" aria-hidden="true">06</span>
-              <h3 class="ac-name">Gabriel Olímpio</h3>
+              <h4 class="ac-name">Gabriel Olímpio</h4>
               <p class="ac-meta">
                 <span class="ac-pos">Def. Midfielder</span>
                 <span class="ac-age">28 yrs</span>
@@ -517,10 +573,11 @@
             <div class="ac-media">
               <img src="img/opt/9afe7c75-0e38-43d3-8289-2f54150ef7bf-400.webp" srcset="img/opt/9afe7c75-0e38-43d3-8289-2f54150ef7bf-400.webp 400w, img/opt/9afe7c75-0e38-43d3-8289-2f54150ef7bf-800.webp 800w" sizes="(max-width: 640px) 46vw, (max-width: 1100px) 31vw, 300px" width="400" height="601" alt="Pablo Vinícius" loading="lazy" decoding="async" style="--pos:50% 40%" />
               <span class="ac-shine" aria-hidden="true"></span>
+              <span class="ac-cat ac-cat--senior">Senior</span>
             </div>
             <div class="ac-info">
               <span class="ac-num" aria-hidden="true">07</span>
-              <h3 class="ac-name">Pablo Vinícius</h3>
+              <h4 class="ac-name">Pablo Vinícius</h4>
               <p class="ac-meta">
                 <span class="ac-pos">Right Winger</span>
                 <span class="ac-age">26 yrs</span>
@@ -536,10 +593,11 @@
             <div class="ac-media">
               <img src="img/opt/joao-400.webp" srcset="img/opt/joao-400.webp 400w, img/opt/joao-800.webp 800w" sizes="(max-width: 640px) 46vw, (max-width: 1100px) 31vw, 300px" width="400" height="533" alt="João Gabriel" loading="lazy" decoding="async" />
               <span class="ac-shine" aria-hidden="true"></span>
+              <span class="ac-cat ac-cat--senior">Senior</span>
             </div>
             <div class="ac-info">
               <span class="ac-num" aria-hidden="true">08</span>
-              <h3 class="ac-name">João Gabriel</h3>
+              <h4 class="ac-name">João Gabriel</h4>
               <p class="ac-meta">
                 <span class="ac-pos">Attacking Mid</span>
                 <span class="ac-age">20 yrs</span>
@@ -551,14 +609,21 @@
             </div>
           </article>
 
+          <div class="roster-group" data-category="youth">
+            <h3 class="roster-group__label">Youth</h3>
+            <span class="roster-group__count" aria-hidden="true">11</span>
+            <span class="roster-group__line" aria-hidden="true"></span>
+          </div>
+
           <article class="athlete-card" data-category="youth">
             <div class="ac-media">
               <img src="img/opt/miguel-gama2-400.webp" srcset="img/opt/miguel-gama2-400.webp 400w, img/opt/miguel-gama2-800.webp 800w" sizes="(max-width: 640px) 46vw, (max-width: 1100px) 31vw, 300px" width="400" height="554" alt="Miguel Gama" loading="lazy" decoding="async" />
               <span class="ac-shine" aria-hidden="true"></span>
+              <span class="ac-cat ac-cat--youth">Youth</span>
             </div>
             <div class="ac-info">
               <span class="ac-num" aria-hidden="true">09</span>
-              <h3 class="ac-name">Miguel Gama</h3>
+              <h4 class="ac-name">Miguel Gama</h4>
               <p class="ac-meta">
                 <span class="ac-pos">Right Back</span>
                 <span class="ac-age">11 yrs</span>
@@ -574,10 +639,11 @@
             <div class="ac-media">
               <img src="img/opt/miguelzao2-400.webp" srcset="img/opt/miguelzao2-400.webp 400w, img/opt/miguelzao2-800.webp 800w" sizes="(max-width: 640px) 46vw, (max-width: 1100px) 31vw, 300px" width="400" height="500" alt="Miguelzao Costa" loading="lazy" decoding="async" />
               <span class="ac-shine" aria-hidden="true"></span>
+              <span class="ac-cat ac-cat--youth">Youth</span>
             </div>
             <div class="ac-info">
               <span class="ac-num" aria-hidden="true">10</span>
-              <h3 class="ac-name">Miguelzao Costa</h3>
+              <h4 class="ac-name">Miguelzao Costa</h4>
               <p class="ac-meta">
                 <span class="ac-pos">Defender</span>
                 <span class="ac-age">11 yrs</span>
@@ -593,10 +659,11 @@
             <div class="ac-media">
               <img src="img/opt/9c86e075-1a3d-4162-a597-e5c7a8577cdb-400.webp" srcset="img/opt/9c86e075-1a3d-4162-a597-e5c7a8577cdb-400.webp 400w, img/opt/9c86e075-1a3d-4162-a597-e5c7a8577cdb-800.webp 800w, img/opt/9c86e075-1a3d-4162-a597-e5c7a8577cdb-1200.webp 1200w" sizes="(max-width: 640px) 70vw, (max-width: 1100px) 50vw, 460px" width="400" height="267" alt="Bernardo Bezerra" loading="lazy" decoding="async" style="--pos:40% 50%" />
               <span class="ac-shine" aria-hidden="true"></span>
+              <span class="ac-cat ac-cat--youth">Youth</span>
             </div>
             <div class="ac-info">
               <span class="ac-num" aria-hidden="true">11</span>
-              <h3 class="ac-name">Bernardo Bezerra</h3>
+              <h4 class="ac-name">Bernardo Bezerra</h4>
               <p class="ac-meta">
                 <span class="ac-pos">Def. Midfielder</span>
                 <span class="ac-age">15 yrs</span>
@@ -612,10 +679,11 @@
             <div class="ac-media">
               <img src="img/opt/brenozag-400.webp" srcset="img/opt/brenozag-400.webp 400w, img/opt/brenozag-800.webp 800w" sizes="(max-width: 640px) 46vw, (max-width: 1100px) 31vw, 300px" width="400" height="533" alt="Breno Venturim" loading="lazy" decoding="async" />
               <span class="ac-shine" aria-hidden="true"></span>
+              <span class="ac-cat ac-cat--youth">Youth</span>
             </div>
             <div class="ac-info">
               <span class="ac-num" aria-hidden="true">12</span>
-              <h3 class="ac-name">Breno Venturim</h3>
+              <h4 class="ac-name">Breno Venturim</h4>
               <p class="ac-meta">
                 <span class="ac-pos">Defender</span>
                 <span class="ac-age">14 yrs</span>
@@ -631,10 +699,11 @@
             <div class="ac-media">
               <img src="img/opt/michael-400.webp" srcset="img/opt/michael-400.webp 400w, img/opt/michael-800.webp 800w" sizes="(max-width: 640px) 46vw, (max-width: 1100px) 31vw, 300px" width="400" height="533" alt="Michel Estrela" loading="lazy" decoding="async" />
               <span class="ac-shine" aria-hidden="true"></span>
+              <span class="ac-cat ac-cat--youth">Youth</span>
             </div>
             <div class="ac-info">
               <span class="ac-num" aria-hidden="true">13</span>
-              <h3 class="ac-name">Michel Estrela</h3>
+              <h4 class="ac-name">Michel Estrela</h4>
               <p class="ac-meta">
                 <span class="ac-pos">Attacking Mid</span>
                 <span class="ac-age">14 yrs</span>
@@ -650,10 +719,11 @@
             <div class="ac-media">
               <img src="img/opt/marcelo-400.webp" srcset="img/opt/marcelo-400.webp 400w, img/opt/marcelo-800.webp 800w" sizes="(max-width: 640px) 46vw, (max-width: 1100px) 31vw, 300px" width="400" height="533" alt="Raillan Silva" loading="lazy" decoding="async" />
               <span class="ac-shine" aria-hidden="true"></span>
+              <span class="ac-cat ac-cat--youth">Youth</span>
             </div>
             <div class="ac-info">
               <span class="ac-num" aria-hidden="true">14</span>
-              <h3 class="ac-name">Raillan Silva</h3>
+              <h4 class="ac-name">Raillan Silva</h4>
               <p class="ac-meta">
                 <span class="ac-pos">Midfielder</span>
                 <span class="ac-age">14 yrs</span>
@@ -669,10 +739,11 @@
             <div class="ac-media">
               <img src="img/opt/mathes-400.webp" srcset="img/opt/mathes-400.webp 400w, img/opt/mathes-800.webp 800w" sizes="(max-width: 640px) 46vw, (max-width: 1100px) 31vw, 300px" width="400" height="500" alt="Samuel Silva" loading="lazy" decoding="async" />
               <span class="ac-shine" aria-hidden="true"></span>
+              <span class="ac-cat ac-cat--youth">Youth</span>
             </div>
             <div class="ac-info">
               <span class="ac-num" aria-hidden="true">15</span>
-              <h3 class="ac-name">Samuel Silva</h3>
+              <h4 class="ac-name">Samuel Silva</h4>
               <p class="ac-meta">
                 <span class="ac-pos">Striker</span>
                 <span class="ac-age">11 yrs</span>
@@ -688,10 +759,11 @@
             <div class="ac-media">
               <img src="img/opt/davi-sa-400.webp" srcset="img/opt/davi-sa-400.webp 400w, img/opt/davi-sa-800.webp 800w" sizes="(max-width: 640px) 46vw, (max-width: 1100px) 31vw, 300px" width="400" height="540" alt="Davi Sá" loading="lazy" decoding="async" />
               <span class="ac-shine" aria-hidden="true"></span>
+              <span class="ac-cat ac-cat--youth">Youth</span>
             </div>
             <div class="ac-info">
               <span class="ac-num" aria-hidden="true">16</span>
-              <h3 class="ac-name">Davi Sá</h3>
+              <h4 class="ac-name">Davi Sá</h4>
               <p class="ac-meta">
                 <span class="ac-pos">Midfielder</span>
                 <span class="ac-age">14 yrs</span>
@@ -707,10 +779,11 @@
             <div class="ac-media">
               <img src="img/opt/marcos-vinicius-400.webp" srcset="img/opt/marcos-vinicius-400.webp 400w, img/opt/marcos-vinicius-800.webp 800w" sizes="(max-width: 640px) 46vw, (max-width: 1100px) 31vw, 300px" width="400" height="534" alt="Marcos Vinicius" loading="lazy" decoding="async" />
               <span class="ac-shine" aria-hidden="true"></span>
+              <span class="ac-cat ac-cat--youth">Youth</span>
             </div>
             <div class="ac-info">
               <span class="ac-num" aria-hidden="true">17</span>
-              <h3 class="ac-name">Marcos Vinicius</h3>
+              <h4 class="ac-name">Marcos Vinicius</h4>
               <p class="ac-meta">
                 <span class="ac-pos">Midfielder</span>
                 <span class="ac-age">14 yrs</span>
@@ -726,10 +799,11 @@
             <div class="ac-media">
               <img src="img/opt/matheus-alexandre-400.webp" srcset="img/opt/matheus-alexandre-400.webp 400w, img/opt/matheus-alexandre-800.webp 800w" sizes="(max-width: 640px) 46vw, (max-width: 1100px) 31vw, 300px" width="400" height="533" alt="Matheus Alexandre" loading="lazy" decoding="async" />
               <span class="ac-shine" aria-hidden="true"></span>
+              <span class="ac-cat ac-cat--youth">Youth</span>
             </div>
             <div class="ac-info">
               <span class="ac-num" aria-hidden="true">18</span>
-              <h3 class="ac-name">Matheus Alexandre</h3>
+              <h4 class="ac-name">Matheus Alexandre</h4>
               <p class="ac-meta">
                 <span class="ac-pos">Striker</span>
                 <span class="ac-age">14 yrs</span>
@@ -745,10 +819,11 @@
             <div class="ac-media">
               <img src="img/opt/lucas-gabriel17-400.webp" srcset="img/opt/lucas-gabriel17-400.webp 400w, img/opt/lucas-gabriel17-800.webp 800w" sizes="(max-width: 640px) 46vw, (max-width: 1100px) 31vw, 300px" width="400" height="500" alt="Lucas Gabriel" loading="lazy" decoding="async" />
               <span class="ac-shine" aria-hidden="true"></span>
+              <span class="ac-cat ac-cat--youth">Youth</span>
             </div>
             <div class="ac-info">
               <span class="ac-num" aria-hidden="true">19</span>
-              <h3 class="ac-name">Lucas Gabriel</h3>
+              <h4 class="ac-name">Lucas Gabriel</h4>
               <p class="ac-meta">
                 <span class="ac-pos">Striker</span>
                 <span class="ac-age">17 yrs</span>
@@ -759,6 +834,23 @@
               </p>
             </div>
           </article>
+        </div>
+
+        <div class="roster-cta" data-reveal>
+          <svg class="roster-cta__mark" aria-hidden="true"><use href="#i-logo" /></svg>
+          <div class="roster-cta__actions">
+            <a href="#contact" class="btn btn--gold" data-magnetic>
+              <span class="btn__label">Work With Us</span>
+              <span class="btn__icon" aria-hidden="true">
+                <svg class="i"><use href="#i-arrow" /></svg>
+                <svg class="i"><use href="#i-arrow" /></svg>
+              </span>
+            </a>
+            <a href="https://wa.me/5521983969272?text=Ol%C3%A1%20Daniel%21%20Vi%20seu%20site%20e%20gostaria%20de%20conversar%20sobre%20representa%C3%A7%C3%A3o%20esportiva." target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--wa js-whatsapp">
+              <svg class="i" aria-hidden="true"><use href="#i-whatsapp" /></svg>
+              <span class="btn__label">WhatsApp</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -921,10 +1013,12 @@
   </footer>
 
   <!-- WhatsApp Floating Button -->
+  <aside aria-label="Quick contact">
   <a class="float-whatsapp js-whatsapp" href="https://wa.me/5521983969272?text=Ol%C3%A1%20Daniel%21%20Vi%20seu%20site%20e%20gostaria%20de%20conversar%20sobre%20representa%C3%A7%C3%A3o%20esportiva." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
     <svg class="i" aria-hidden="true"><use href="#i-whatsapp" /></svg>
     <span class="float-whatsapp__label" aria-hidden="true">Chat on WhatsApp</span>
   </a>
+  </aside>
 
   <script src="script.js" defer></script>
 </body>

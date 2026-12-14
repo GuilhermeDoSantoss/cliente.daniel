@@ -51,20 +51,25 @@ window.abrirInstagram = abrirInstagram;
     }
     try { sessionStorage.setItem('if-intro', '1'); } catch (e) { /* private mode */ }
 
+    // The intro is the animation itself (~1.25s), not an artificial wait:
+    // any click, key, wheel or touch skips straight to the site.
     const started = performance.now();
-    const MIN = 750;    // let the mark finish drawing
-    const MAX = 1800;   // never block the visitor longer than this
+    const SHOW = 1250;  // time the mark needs to assemble
+    const MAX  = 2000;  // hard ceiling even if fonts are slow
+    const skipEvents = ['pointerdown', 'keydown', 'wheel', 'touchstart'];
     let done = false;
 
     const finish = () => {
       if (done) return;
       done = true;
+      skipEvents.forEach(ev => window.removeEventListener(ev, finish, true));
       root.classList.add('intro-done');
       setReady();
-      setTimeout(() => root.classList.remove('intro'), 1200);
+      setTimeout(() => root.classList.remove('intro', 'intro-done'), 1100);
     };
+    skipEvents.forEach(ev => window.addEventListener(ev, finish, { capture: true, passive: true }));
     const fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
-    fontsReady.then(() => setTimeout(finish, Math.max(0, MIN - (performance.now() - started))));
+    fontsReady.then(() => setTimeout(finish, Math.max(0, SHOW - (performance.now() - started))));
     setTimeout(finish, MAX);
   }
 
@@ -76,18 +81,27 @@ window.abrirInstagram = abrirInstagram;
   const indicator  = $('.nav-indicator');
   const mqMobile   = window.matchMedia('(max-width: 980px)');
 
+  let closeTimer = 0;
   function setMenu(open) {
-    navMenu.classList.toggle('open', open);
+    clearTimeout(closeTimer);
     hamburger.classList.toggle('active', open);
     hamburger.setAttribute('aria-expanded', String(open));
     document.body.classList.toggle('menu-open', open);
     if (open) {
+      navMenu.classList.remove('is-closing');
+      navMenu.classList.add('open');
       const first = $('.nav-link', navMenu);
       setTimeout(() => first && first.focus({ preventScroll: true }), 350);
+      return;
     }
+    if (!navMenu.classList.contains('open')) return;
+    if (reduceMotion.matches || !mqMobile.matches) { navMenu.classList.remove('open', 'is-closing'); return; }
+    // Exit choreography: links drop away, then the iris closes
+    navMenu.classList.add('is-closing');
+    closeTimer = setTimeout(() => navMenu.classList.remove('open', 'is-closing'), 380);
   }
 
-  hamburger?.addEventListener('click', () => setMenu(!navMenu.classList.contains('open')));
+  hamburger?.addEventListener('click', () => setMenu(hamburger.getAttribute('aria-expanded') !== 'true'));
 
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && navMenu.classList.contains('open')) {
@@ -158,7 +172,8 @@ window.abrirInstagram = abrirInstagram;
   /* ─── SCROLL-DRIVEN UI (single rAF loop) ──────────────────── */
   const progress   = $('.scroll-progress');
   const floatWa    = $('.float-whatsapp');
-  const watermark  = $('.hero__watermark');
+  const heroEl     = $('.hero');
+  let contactInView = false;
   const parallaxEls = $$('[data-parallax]');
   let ticking = false;
 
@@ -167,10 +182,12 @@ window.abrirInstagram = abrirInstagram;
     const max = document.documentElement.scrollHeight - window.innerHeight;
     navbar.classList.toggle('scrolled', y > 40);
     progress?.style.setProperty('--progress', max > 0 ? (y / max).toFixed(4) : 0);
-    floatWa?.classList.toggle('is-visible', y > window.innerHeight * 0.6);
+    // Hidden in the hero (CTAs already visible) and in the contact section (avoids covering the form)
+    floatWa?.classList.toggle('is-visible', y > window.innerHeight * 0.6 && !contactInView);
 
     if (!reduceMotion.matches) {
-      if (watermark && y < window.innerHeight * 1.2) watermark.style.setProperty('--py', `${y * 0.25}px`);
+      // Multi-layer hero parallax: one custom property, each layer applies its own depth in CSS
+      if (heroEl && y < window.innerHeight * 1.2) heroEl.style.setProperty('--hy', y.toFixed(0));
       parallaxEls.forEach(el => {
         const box = el.parentElement.getBoundingClientRect();
         if (box.bottom < 0 || box.top > window.innerHeight) return;
@@ -185,6 +202,102 @@ window.abrirInstagram = abrirInstagram;
     if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
   }, { passive: true });
   onScroll();
+
+  if (heroEl) {
+    new IntersectionObserver(([entry]) => heroEl.classList.toggle('is-offscreen', !entry.isIntersecting)).observe(heroEl);
+  }
+
+  const contactSection = $('#contact');
+  if (contactSection) {
+    new IntersectionObserver(([entry]) => {
+      contactInView = entry.isIntersecting;
+      onScroll();
+    }, { rootMargin: '0px 0px -25% 0px' }).observe(contactSection);
+  }
+
+  /* ─── HERO: gold dust in the floodlights ──────────────────────
+     Canvas 2D with a pre-rendered sprite (no per-frame gradients or shadows).
+     Budget decisions (measured with CDP, see README):
+       · desktop with mouse and ≥1024px only — on phones the cost/benefit is poor
+       · 30fps, DPR 1 (soft dots don't need retina resolution)
+       · paused off-screen / hidden tab; off for reduced motion and data saver */
+  function initParticles() {
+    const canvas = $('.hero__particles');
+    if (!canvas || !canvas.getContext) return;
+    const conn = navigator.connection || {};
+    const capable = finePointer.matches && window.matchMedia('(min-width: 1024px)').matches;
+    if (!capable || reduceMotion.matches || conn.saveData || (navigator.deviceMemory && navigator.deviceMemory <= 4)) {
+      canvas.remove();
+      return;
+    }
+    const ctx    = canvas.getContext('2d');
+    const dpr    = 1;
+    const frameMs = 33;
+    let w = 0, h = 0, parts = [], running = false, visible = true, raf = 0, last = 0;
+
+    // Soft glowing dot, rendered once
+    const sprite = document.createElement('canvas');
+    sprite.width = sprite.height = 32;
+    const sctx = sprite.getContext('2d');
+    const g = sctx.createRadialGradient(16, 16, 0, 16, 16, 16);
+    g.addColorStop(0, 'rgba(255, 244, 214, 1)');
+    g.addColorStop(0.25, 'rgba(237, 214, 159, 0.65)');
+    g.addColorStop(1, 'rgba(215, 180, 106, 0)');
+    sctx.fillStyle = g;
+    sctx.fillRect(0, 0, 32, 32);
+
+    const rand = (a, b) => a + Math.random() * (b - a);
+    function spawn(p = {}, initial = false) {
+      // Most particles live inside the two floodlight cones
+      const inBeam = Math.random() < 0.75;
+      const side = Math.random() < 0.55 ? 0.18 : 0.8;
+      p.x = inBeam ? (side + rand(-0.14, 0.14)) * w : rand(0, w);
+      p.y = initial ? rand(0, h) : h + rand(0, 40);
+      p.s = rand(3, 11);                 // sprite size in px
+      p.vy = rand(6, 22);                // px per second, upwards
+      p.vx = rand(-4, 4);
+      p.a = rand(0.15, 0.6);
+      p.t = rand(0, Math.PI * 2);        // twinkle phase
+      return p;
+    }
+    function resize() {
+      w = canvas.clientWidth;
+      h = canvas.clientHeight;
+      canvas.width  = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const count = Math.round(Math.min(28, Math.max(12, w / 56)));
+      parts = Array.from({ length: count }, () => spawn({}, true));
+    }
+    function tick(now) {
+      raf = requestAnimationFrame(tick);
+      const dt = now - last;
+      if (dt < frameMs) return;
+      last = now;
+      const k = Math.min(dt, 64) / 1000;
+      ctx.clearRect(0, 0, w, h);
+      for (const p of parts) {
+        p.y -= p.vy * k;
+        p.x += (p.vx + Math.sin(p.t) * 3) * k;
+        p.t += k * 1.4;
+        if (p.y < -20) spawn(p);
+        const fade = Math.min(1, p.y / (h * 0.35)); // dissolve near the top
+        ctx.globalAlpha = p.a * (0.6 + 0.4 * Math.sin(p.t * 2)) * fade;
+        ctx.drawImage(sprite, p.x - p.s / 2, p.y - p.s / 2, p.s, p.s);
+      }
+    }
+    function update() {
+      const should = visible && !document.hidden;
+      if (should && !running) { running = true; last = performance.now(); raf = requestAnimationFrame(tick); }
+      if (!should && running) { running = false; cancelAnimationFrame(raf); }
+    }
+    resize();
+    new ResizeObserver(() => resize()).observe(canvas);
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; update(); }).observe(canvas);
+    document.addEventListener('visibilitychange', update);
+    update();
+  }
+  initParticles();
 
   /* ─── HERO: counters, spotlight, wall tilt ────────────────── */
   const counters = $$('.hstat-n[data-target]');
@@ -230,7 +343,7 @@ window.abrirInstagram = abrirInstagram;
   }
 
   // Pause the infinite marquees when they are off-screen (saves CPU/battery)
-  const loops = $$('.wall__track, .ticker__track, .partners-track');
+  const loops = $$('.wall__track, .ticker__track, .partners-track, .hero__sweep, .hero__flare');
   const loopObs = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       entry.target.style.animationPlayState = entry.isIntersecting ? '' : 'paused';
@@ -282,6 +395,7 @@ window.abrirInstagram = abrirInstagram;
 
   /* ─── SCROLL REVEAL ───────────────────────────────────────── */
   const athleteCards = $$('.athlete-card');
+  $$('.roster-group').forEach(g => g.setAttribute('data-reveal', ''));
   athleteCards.forEach((card, i) => {
     card.setAttribute('data-reveal', '');
     card.style.setProperty('--i', i % 4);
@@ -367,34 +481,50 @@ window.abrirInstagram = abrirInstagram;
     filterPill.style.setProperty('--w', `${btn.offsetWidth}px`);
   }
 
+  // Exit → re-layout → staggered entrance. A token cancels stale transitions on rapid clicks.
+  const rosterItems = $$('.athletes-grid > .athlete-card, .athletes-grid > .roster-group');
+  let filterToken = 0;
+
+  function applyFilter(filter) {
+    const token  = ++filterToken;
+    const isShown = el => !el.classList.contains('hidden');
+    const matches = el => filter === 'all' || el.dataset.category === filter;
+    const leaving = rosterItems.filter(el => isShown(el) && !matches(el));
+    const next    = rosterItems.filter(matches);
+    const motion  = !reduceMotion.matches;
+
+    rosterItems.forEach(el => el.classList.remove('is-entering', 'is-leaving'));
+    if (motion) leaving.forEach(el => el.classList.add('is-leaving'));
+
+    setTimeout(() => {
+      if (token !== filterToken) return;
+      rosterItems.forEach(el => {
+        el.classList.remove('is-leaving');
+        el.classList.toggle('hidden', !matches(el));
+      });
+      next.forEach((el, i) => {
+        el.classList.add('is-in');
+        if (!motion) return;
+        el.style.setProperty('--d', Math.min(i, 12));
+        void el.offsetWidth; // restart the entrance animation
+        el.classList.add('is-entering');
+      });
+    }, motion && leaving.length ? 280 : 0);
+
+    const shown = next.filter(el => el.classList.contains('athlete-card')).length;
+    if (status) status.textContent = `Showing ${shown} athletes`;
+  }
+
   filterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
-      const filter = btn.dataset.filter;
+      if (btn.classList.contains('active')) return;
       filterBtns.forEach(b => {
         const on = b === btn;
         b.classList.toggle('active', on);
         b.setAttribute('aria-pressed', String(on));
       });
       movePill(btn);
-
-      let shown = 0;
-      athleteCards.forEach(card => {
-        const match = filter === 'all' || card.dataset.category === filter;
-        card.classList.remove('is-entering');
-        if (match) {
-          card.classList.remove('hidden');
-          card.classList.add('is-in');
-          if (!reduceMotion.matches) {
-            card.style.setProperty('--d', shown);
-            void card.offsetWidth; // restart the entrance animation
-            card.classList.add('is-entering');
-          }
-          shown++;
-        } else {
-          card.classList.add('hidden');
-        }
-      });
-      if (status) status.textContent = `Showing ${shown} athletes`;
+      applyFilter(btn.dataset.filter);
     });
   });
 
